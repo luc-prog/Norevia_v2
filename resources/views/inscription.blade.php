@@ -76,8 +76,7 @@
                         <!-- Formulaire d'inscription -->
                          
                         <div class="col-lg-7">
-                            <form id="inscription-form" action="{{ route('process.payment') }}" method="POST">
-                                @csrf
+                            <form id="inscription-form" action="{{ route('inscription.process') }}" method="POST">                                @csrf
                                 
                                 <!-- Champ caché pour l'ID de formation -->
                                 <input type="hidden" name="formation_id" id="formation_id" value="2">
@@ -134,96 +133,26 @@
                                     </div>
                                 </div>
 
-                                <!-- Informations de paiement -->
-                                <div class="mb-4">
-                                    <h4 class="fw-bold mb-3">Informations de paiement</h4>
-                                    
-                                    <div class="alert alert-info">
-                                        <i class="fas fa-info-circle me-2"></i>
-                                        <small>Votre paiement est sécurisé. Aucune information bancaire n'est stockée sur nos serveurs.</small>
-                                    </div>
+                               <!-- Informations de paiement - Version simplifiée -->
+<div class="mb-4">
+    <h4 class="fw-bold mb-3">Méthode de règlement</h4>
+    
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle me-2"></i>
+        <small>Vous pourrez régler votre formation plus tard. Notre équipe vous contactera pour finaliser l'inscription.</small>
+    </div>
 
-                                    <!-- Méthodes de paiement -->
-                                    <div class="mb-3">
-                                        <label class="form-label fw-semibold">Méthode de paiement *</label>
-                                        <div class="d-flex gap-3">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="radio" name="payment_method" id="card" value="card" checked>
-                                                <label class="form-check-label" for="card">
-                                                    <i class="fab fa-cc-visa me-1"></i>
-                                                    <i class="fab fa-cc-mastercard me-1"></i>
-                                                    Carte bancaire
-                                                </label>
-                                            </div>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="radio" name="payment_method" id="mobile_money" value="mobile_money">
-                                                <label class="form-check-label" for="mobile_money">
-                                                    <i class="fas fa-mobile-alt me-1"></i>
-                                                    Mobile Money
-                                                </label>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Section Carte Bancaire -->
-                                    <div id="card-payment" class="payment-section">
-                                        <div class="row">
-                                            <div class="col-12 mb-3">
-                                                <label for="card_number" class="form-label fw-semibold">Numéro de carte *</label>
-                                                <div class="input-group">
-                                                    <input type="text" class="form-control" id="card_number" name="card_number" placeholder="1234 5678 9012 3456" maxlength="19">
-                                                    <span class="input-group-text">
-                                                        <i class="fab fa-cc-visa text-primary me-1"></i>
-                                                        <i class="fab fa-cc-mastercard text-warning"></i>
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row">
-                                            <div class="col-md-6 mb-3">
-                                                <label for="expiry_date" class="form-label fw-semibold">Date d'expiration *</label>
-                                                <input type="text" class="form-control" id="expiry_date" name="expiry_date" placeholder="MM/AA" maxlength="5">
-                                            </div>
-                                            <div class="col-md-6 mb-3">
-                                                <label for="cvv" class="form-label fw-semibold">CVV *</label>
-                                                <div class="input-group">
-                                                    <input type="text" class="form-control" id="cvv" name="cvv" placeholder="123" maxlength="3">
-                                                    <span class="input-group-text" data-bs-toggle="tooltip" title="Les 3 chiffres au dos de votre carte">
-                                                        <i class="fas fa-question-circle"></i>
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="mb-3">
-                                            <label for="card_holder" class="form-label fw-semibold">Nom du titulaire *</label>
-                                            <input type="text" class="form-control" id="card_holder" name="card_holder" placeholder="Comme indiqué sur la carte">
-                                        </div>
-                                    </div>
-
-                                    <!-- Section Mobile Money -->
-                                    <div id="mobile-money-payment" class="payment-section" style="display: none;">
-                                        <div class="mb-3">
-                                            <label for="mobile_operator" class="form-label fw-semibold">Opérateur *</label>
-                                            <select class="form-select" id="mobile_operator" name="mobile_operator">
-                                                <option value="">Sélectionnez votre opérateur</option>
-                                                <option value="orange">Orange Money</option>
-                                                <option value="mtn">MTN Mobile Money</option>
-                                                <option value="airtel">Airtel Money</option>
-                                                <option value="vodacom">Vodacom M-Pesa</option>
-                                            </select>
-                                        </div>
-                                        <div class="mb-3">
-                                            <label for="mobile_number" class="form-label fw-semibold">Numéro Mobile Money *</label>
-                                            <input type="tel" class="form-control" id="mobile_number" name="mobile_number" placeholder="+243 XX XXX XXXX">
-                                        </div>
-                                        <div class="alert alert-warning">
-                                            <i class="fas fa-exclamation-triangle me-2"></i>
-                                            <small>Vous recevrez une demande de confirmation sur votre téléphone pour finaliser le paiement.</small>
-                                        </div>
-                                    </div>
-                                </div>
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Comment souhaitez-vous régler ? *</label>
+        <select class="form-select" name="payment_method" required>
+            <option value="">Choisissez une option</option>
+            <option value="especes">Paiement en espèces</option>
+            <option value="mobile_money">Mobile Money</option>
+            <option value="virement">Virement bancaire</option>
+            <option value="a_la_formation">Paiement au début de la formation</option>
+        </select>
+    </div>
+</div>
 
                                 <!-- Conditions et validation -->
                                 <div class="mb-4">

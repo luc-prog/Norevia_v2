@@ -3,126 +3,577 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOREVIA - Formations Professionnelles</title>
+    <title>NOREVIA - Technologie et Science</title>
     
     <!-- Bootstrap CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- CSRF Token pour Laravel -->
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     
     <style>
         :root {
-            --primary-color: #2c3e50;
-            --secondary-color: #3498db;
-            --accent-color: #e74c3c;
+            --primary-color: #1a1a1a;
+            --secondary-color: #8b0000;
+            --accent-color: #d4af37;
+            --text-light: #e8e6e3;
+            --text-muted: #a0a0a0;
+            --bg-dark: #0d0d0d;
+            --bg-card: #2a2a2a;
+            --border-color: #444;
         }
         
-        .hero-section {
-            background: linear-gradient(135deg, var(--primary-color) 0%, #34495e 100%);
-            color: white;
-            padding: 120px 0 80px;
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.6;
         }
         
-        .service-card {
+        /* Navigation avec style japonais */
+        .navbar {
+            background: linear-gradient(135deg, rgba(26,26,26,0.95) 0%, rgba(0,0,0,0.9) 100%) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            color: var(--text-light) !important;
+            position: relative;
+        }
+        
+        .navbar-brand::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--secondary-color);
+            transform: scaleX(0);
             transition: transform 0.3s ease;
-            border: none;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            border-radius: 15px;
+        }
+        
+        .navbar-brand:hover::after {
+            transform: scaleX(1);
+        }
+        
+        .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            padding: 8px 16px !important;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
             overflow: hidden;
         }
         
-        .service-card:hover {
-            transform: translateY(-10px);
+        .nav-link::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139, 0, 0, 0.2), transparent);
+            transition: left 0.5s ease;
         }
         
-        .price-tag {
-            background: var(--accent-color);
-            color: white;
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-weight: bold;
+        .nav-link:hover::before {
+            left: 100%;
         }
         
-        .duration-badge {
+        .nav-link:hover, .nav-link.active {
+            background-color: rgba(139, 0, 0, 0.1);
+            color: var(--accent-color) !important;
+        }
+        
+        .navbar-toggler {
+            border: 1px solid var(--border-color);
+            padding: 4px 8px;
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 2px rgba(139, 0, 0, 0.25);
+        }
+        
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* Boutons de navigation */
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        /* Hero Section avec style japonais */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #000 100%);
+            color: var(--text-light);
+            padding: 160px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-slide {
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(26, 26, 26, 0.85) 0%, 
+                rgba(0, 0, 0, 0.8) 50%,
+                rgba(26, 26, 26, 0.7) 100%);
+            z-index: 1;
+        }
+
+        .hero-slide .container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-section h1 {
+            font-weight: 700;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero-section h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100px;
+            height: 4px;
             background: var(--secondary-color);
-            color: white;
-            padding: 5px 12px;
-            border-radius: 15px;
-            font-size: 0.8rem;
         }
         
-        .navbar {
-            background: rgba(255, 255, 255, 0.95) !important;
-            backdrop-filter: blur(10px);
+        .hero-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
         }
         
-        .footer {
-            background: var(--primary-color);
-            color: white;
-            padding: 60px 0 20px;
-        }
-        
-        .stat-number {
-            font-size: 3rem;
-            font-weight: bold;
-            color: var(--secondary-color);
-        }
-        
+        /* Boutons avec style japonais */
         .btn-primary {
-            background: var(--secondary-color);
+            background: linear-gradient(135deg, var(--secondary-color), #600000);
             border: none;
             padding: 12px 30px;
-            border-radius: 25px;
+            border-radius: 2px;
             font-weight: 600;
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.3);
+        }
+        
+        .btn-primary::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
         }
         
         .btn-primary:hover {
-            background: #2980b9;
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(139, 0, 0, 0.4);
         }
         
         .btn-outline-primary {
             border: 2px solid var(--secondary-color);
             color: var(--secondary-color);
-            border-radius: 25px;
+            border-radius: 2px;
             padding: 10px 25px;
             font-weight: 600;
+            background: transparent;
+            transition: all 0.3s ease;
         }
         
         .btn-outline-primary:hover {
             background: var(--secondary-color);
-            color: white;
+            color: var(--text-light);
+            transform: translateY(-3px);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--accent-color), #b8941f);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 2px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, var(--accent-color), #b8941f);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 2px;
+            font-weight: 600;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
         }
         
-        .section-title {
+        .btn-register:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        /* Cartes avec style japonais */
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            background-color: var(--bg-card);
+            color: var(--text-light);
+            position: relative;
+            height: 100%;
+        }
+        
+        .service-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--secondary-color);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover::before {
+            transform: scaleY(1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .price-tag {
+            background: var(--secondary-color);
+            color: var(--text-light);
+            padding: 8px 15px;
+            border-radius: 2px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        
+        .duration-badge {
+            background: var(--accent-color);
             color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 2px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        /* Sections */
+        .section-title {
+            color: var(--text-light);
             font-weight: 700;
             margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
         }
         
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--secondary-color);
+        }
+        
+        .section-title.text-center::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Feature Icons */
         .feature-icon {
             width: 80px;
             height: 80px;
-            background: linear-gradient(135deg, var(--secondary-color), #2980b9);
+            background: linear-gradient(135deg, var(--secondary-color), #600000);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 20px;
+            box-shadow: 0 4px 10px rgba(139, 0, 0, 0.3);
         }
         
         .feature-icon i {
             font-size: 2rem;
-            color: white;
+            color: var(--text-light);
         }
         
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: var(--text-light);
+            padding: 60px 0 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .footer h5 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .footer a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Modal Styles */
+        .modal-content {
+            background-color: var(--bg-card);
+            color: var(--text-light);
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-color), #000);
+            color: var(--text-light);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .modal-footer {
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .form-control, .form-select {
+            background-color: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+            border-radius: 2px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            background-color: rgba(255,255,255,0.1);
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(139, 0, 0, 0.25);
+            color: var(--text-light);
+        }
+        
+        .form-label {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        /* Carousel styles */
+        .carousel-indicators {
+            bottom: 30px;
+        }
+
+        .carousel-indicators button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin: 0 8px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border: 2px solid transparent;
+        }
+
+        .carousel-indicators button.active {
+            background-color: var(--secondary-color);
+            border-color: white;
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            margin: 0 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Animation pour le texte */
+        .carousel-item h1,
+        .carousel-item p,
+        .carousel-item .btn {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Loading spinner */
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top: 2px solid var(--secondary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Page d'enregistrement */
+        .register-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #000 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+        }
+        
+        .register-card {
+            background: var(--bg-card);
+            border-radius: 4px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            border: 1px solid var(--border-color);
+        }
+        
+        .register-header {
+            background: linear-gradient(135deg, var(--primary-color), #000);
+            padding: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+        
+        .register-body {
+            padding: 2rem;
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .carousel-item {
+                height: 80vh;
+                min-height: 500px;
+            }
+            
+            .hero-slide .container {
+                text-align: center;
+            }
+            
+            .carousel-control-prev,
+            .carousel-control-next {
+                width: 40px;
+                height: 40px;
+                margin: 0 10px;
+            }
+
+            .hero-section {
+                padding: 140px 0 80px;
+            }
+            
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            
+            .navbar-collapse {
+                background: rgba(26,26,26,0.95);
+                padding: 15px;
+                border-radius: 4px;
+                margin-top: 10px;
+                border: 1px solid var(--border-color);
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 10px;
+            }
+            
+            .nav-buttons .btn {
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
+
+        .service-action-btn {
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
         .contact-section {
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-        }
-        
-        .privacy-section {
-            background: #f8f9fa;
-            border-radius: 15px;
-            padding: 40px;
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--primary-color) 100%);
         }
     </style>
 </head>
@@ -131,7 +582,7 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
         <div class="container">
             <a class="navbar-brand fw-bold" href="/">
-            <img src="/images/logo_norevia.png" alt="NOREVIA" class="me-2" style="height: 55px;">                NOREVIA
+                <img src="/images/logo_norevia.png" alt="NOREVIA" class="me-2" style="height: 55px;">NOREVIA
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -146,19 +597,12 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link fw-semibold" href="#formations">Formations</a>
-
-                    </li>
-                      <li class="nav-item">
-        <a class="nav-link fw-semibold" href="/inscription">S'inscrire</a>
-    </li>
-                    <li class="nav-item">
-                        <a class="nav-link fw-semibold" href="#privacy">Privacy</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link fw-semibold" href="#contact">Contact</a>
                     </li>
                 </ul>
-                <div class="navbar-nav">
+                <div class="nav-buttons">
+                    <a class="btn btn-register" href="#" data-bs-toggle="modal" data-bs-target="#registerModal">
+                        <i class="fas fa-user-plus me-2"></i>S'enregistrer
+                    </a>
                     <a class="btn btn-primary" href="#contact">
                         <i class="fas fa-comments me-2"></i>Nous contacter
                     </a>
@@ -167,367 +611,380 @@
         </div>
     </nav>
 
-    <!-- Section Hero -->
- <section id="accueil" class="hero-section">
-    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
-        <!-- Indicateurs -->
-        <div class="carousel-indicators">
-            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
-            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
-            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
-            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3"></button>
+    <!-- Section Hero avec Carousel -->
+    <section id="accueil" class="hero-section">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+            <!-- Indicateurs -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3"></button>
+            </div>
+            
+            <!-- Slides -->
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item active">
+                    <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                        <div class="container">
+                            <div class="row align-items-center min-vh-100">
+                                <div class="col-lg-6">
+                                    <h1 class="display-4 fw-bold mb-4">Formations professionnelles</h1>
+                                    <p class="lead mb-4 fs-5">Développez vos compétences avec nos formations adaptées aux besoins du marché moderne</p>
+                                    <div class="d-flex flex-wrap gap-3">
+                                        <a href="#formations" class="btn btn-light btn-lg">
+                                            <i class="fas fa-play-circle me-2"></i>Découvrir tous nos services
+                                        </a>
+                                        <a href="#presentation" class="btn btn-outline-light btn-lg">
+                                            <i class="fas fa-info-circle me-2"></i>Voir la présentation
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 2 -->
+                <div class="carousel-item">
+                    <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                        <div class="container">
+                            <div class="row align-items-center min-vh-100">
+                                <div class="col-lg-6">
+                                    <h1 class="display-4 fw-bold mb-4">Développement Web & Mobile</h1>
+                                    <p class="lead mb-4 fs-5">Devenez développeur fullstack avec nos formations intensives en programmation</p>
+                                    <div class="d-flex flex-wrap gap-3">
+                                        <a href="/inscription?formation=2" class="btn btn-light btn-lg">
+                                            <i class="fas fa-code me-2"></i>Apprendre la programmation
+                                        </a>
+                                        <a href="#formations" class="btn btn-outline-light btn-lg">
+                                            <i class="fas fa-list me-2"></i>Voir le programme
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 3 -->
+                <div class="carousel-item">
+                    <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                        <div class="container">
+                            <div class="row align-items-center min-vh-100">
+                                <div class="col-lg-6">
+                                    <h1 class="display-4 fw-bold mb-4">Marketing Digital</h1>
+                                    <p class="lead mb-4 fs-5">Maîtrisez les stratégies digitales pour booster votre entreprise en ligne</p>
+                                    <div class="d-flex flex-wrap gap-3">
+                                        <a href="/inscription?formation=3" class="btn btn-light btn-lg">
+                                            <i class="fas fa-chart-line me-2"></i>Démarrer en marketing
+                                        </a>
+                                        <a href="#services" class="btn btn-outline-light btn-lg">
+                                            <i class="fas fa-rocket me-2"></i>Nos services
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 4 -->
+                <div class="carousel-item">
+                    <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                        <div class="container">
+                            <div class="row align-items-center min-vh-100">
+                                <div class="col-lg-6">
+                                    <h1 class="display-4 fw-bold mb-4">Intelligence Artificielle</h1>
+                                    <p class="lead mb-4 fs-5">Formez-vous aux technologies d'IA et transformez votre carrière</p>
+                                    <div class="d-flex flex-wrap gap-3">
+                                        <a href="/inscription?formation=5" class="btn btn-light btn-lg">
+                                            <i class="fas fa-robot me-2"></i>Découvrir l'IA
+                                        </a>
+                                        <a href="#contact" class="btn btn-outline-light btn-lg">
+                                            <i class="fas fa-graduation-cap me-2"></i>Nous rejoindre
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contrôles -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Précédent</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Suivant</span>
+            </button>
         </div>
-        
-        <!-- Slides -->
-        <div class="carousel-inner">
-            <!-- Slide 1 -->
-            <div class="carousel-item active">
-                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
-                    <div class="container">
-                        <div class="row align-items-center min-vh-100">
-                            <div class="col-lg-6">
-                                <h1 class="display-4 fw-bold mb-4">Formations professionnelles</h1>
-                                <p class="lead mb-4 fs-5">Développez vos compétences avec nos formations adaptées aux besoins du marché moderne</p>
-                                <div class="d-flex flex-wrap gap-3">
-                                    <a href="#formations" class="btn btn-light btn-lg">
-                                        <i class="fas fa-play-circle me-2"></i>Découvrir tous nos services
-                                    </a>
-                                    <a href="#presentation" class="btn btn-outline-light btn-lg">
-                                        <i class="fas fa-info-circle me-2"></i>Voir la présentation
-                                    </a>
-                                </div>
+    </section>
+
+    <!-- Modal d'enregistrement -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="registerModalLabel">
+                        <i class="fas fa-user-plus me-2"></i>Créer un compte
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        @csrf
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Nom *</label>
+                                <input type="text" class="form-control" name="nom" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Prénom *</label>
+                                <input type="text" class="form-control" name="prenom" required>
                             </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Slide 2 -->
-            <div class="carousel-item">
-                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
-                    <div class="container">
-                        <div class="row align-items-center min-vh-100">
-                            <div class="col-lg-6">
-                                <h1 class="display-4 fw-bold mb-4">Développement Web & Mobile</h1>
-                                <p class="lead mb-4 fs-5">Devenez développeur fullstack avec nos formations intensives en programmation</p>
-                                <div class="d-flex flex-wrap gap-3">
-                                    <a href="/inscription?formation=2" class="btn btn-light btn-lg">
-                                        <i class="fas fa-code me-2"></i>Apprendre la programmation
-                                    </a>
-                                    <a href="#formations" class="btn btn-outline-light btn-lg">
-                                        <i class="fas fa-list me-2"></i>Voir le programme
-                                    </a>
-                                </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email *</label>
+                            <input type="email" class="form-control" name="email" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Mot de passe *</label>
+                                <input type="password" class="form-control" name="password" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Confirmer le mot de passe *</label>
+                                <input type="password" class="form-control" name="password_confirmation" required>
                             </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Slide 3 -->
-            <div class="carousel-item">
-                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
-                    <div class="container">
-                        <div class="row align-items-center min-vh-100">
-                            <div class="col-lg-6">
-                                <h1 class="display-4 fw-bold mb-4">Marketing Digital</h1>
-                                <p class="lead mb-4 fs-5">Maîtrisez les stratégies digitales pour booster votre entreprise en ligne</p>
-                                <div class="d-flex flex-wrap gap-3">
-                                    <a href="/inscription?formation=3" class="btn btn-light btn-lg">
-                                        <i class="fas fa-chart-line me-2"></i>Démarrer en marketing
-                                    </a>
-                                    <a href="#services" class="btn btn-outline-light btn-lg">
-                                        <i class="fas fa-rocket me-2"></i>Nos services
-                                    </a>
-                                </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Téléphone</label>
+                                <input type="tel" class="form-control" name="telephone">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Date de naissance</label>
+                                <input type="date" class="form-control" name="date_naissance">
                             </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Slide 4 -->
-            <div class="carousel-item">
-                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
-                    <div class="container">
-                        <div class="row align-items-center min-vh-100">
-                            <div class="col-lg-6">
-                                <h1 class="display-4 fw-bold mb-4">Intelligence Artificielle</h1>
-                                <p class="lead mb-4 fs-5">Formez-vous aux technologies d'IA et transformez votre carrière</p>
-                                <div class="d-flex flex-wrap gap-3">
-                                    <a href="/inscription?formation=5" class="btn btn-light btn-lg">
-                                        <i class="fas fa-robot me-2"></i>Découvrir l'IA
-                                    </a>
-                                    <a href="#contact" class="btn btn-outline-light btn-lg">
-                                        <i class="fas fa-graduation-cap me-2"></i>Nous rejoindre
-                                    </a>
-                                </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Adresse</label>
+                            <input type="text" class="form-control" name="adresse" placeholder="Votre adresse complète">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Ville</label>
+                                <input type="text" class="form-control" name="ville">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Code postal</label>
+                                <input type="text" class="form-control" name="code_postal">
                             </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Contrôles -->
-        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Précédent</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Suivant</span>
-        </button>
-    </div>
-</section>
-
-<style>
-.hero-section {
-    position: relative;
-    overflow: hidden;
-}
-
-.carousel-item {
-    height: 100vh;
-    min-height: 600px;
-}
-
-.hero-slide {
-    height: 100%;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
-.hero-slide::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, 
-        rgba(44, 62, 80, 0.85) 0%, 
-        rgba(52, 73, 94, 0.8) 50%,
-        rgba(44, 62, 80, 0.7) 100%);
-    z-index: 1;
-}
-
-.hero-slide .container {
-    position: relative;
-    z-index: 2;
-}
-
-.carousel-indicators {
-    bottom: 30px;
-}
-
-.carousel-indicators button {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    margin: 0 8px;
-    background-color: rgba(255, 255, 255, 0.5);
-    border: 2px solid transparent;
-}
-
-.carousel-indicators button.active {
-    background-color: #3498db;
-    border-color: white;
-}
-
-.carousel-control-prev,
-.carousel-control-next {
-    width: 60px;
-    height: 60px;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 50%;
-    top: 50%;
-    transform: translateY(-50%);
-    margin: 0 20px;
-    backdrop-filter: blur(10px);
-}
-
-.carousel-control-prev:hover,
-.carousel-control-next:hover {
-    background: rgba(255, 255, 255, 0.3);
-}
-
-/* Animation pour le texte */
-.carousel-item h1,
-.carousel-item p,
-.carousel-item .btn {
-    animation: fadeInUp 0.8s ease-out;
-}
-
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .carousel-item {
-        height: 80vh;
-        min-height: 500px;
-    }
-    
-    .hero-slide .container {
-        text-align: center;
-    }
-    
-    .carousel-control-prev,
-    .carousel-control-next {
-        width: 40px;
-        height: 40px;
-        margin: 0 10px;
-    }
-}
-</style>
-
-<script>
-// Configuration du carrousel
-document.addEventListener('DOMContentLoaded', function() {
-    const carousel = new bootstrap.Carousel('#heroCarousel', {
-        interval: 5000, // Change toutes les 5 secondes
-        pause: 'hover', // Pause au survol
-        wrap: true, // Boucle infinie
-        touch: true // Support tactile
-    });
-    
-    // Animation personnalisée pour chaque slide
-    carousel._element.addEventListener('slide.bs.carousel', function(e) {
-        const nextSlide = e.relatedTarget;
-        const items = nextSlide.querySelectorAll('h1, p, .btn');
-        
-        items.forEach((item, index) => {
-            item.style.animationDelay = `${index * 0.2}s`;
-        });
-    });
-});
-</script>
-
-    <!-- Section Formations -->
-    <!-- Section Formations -->
-<section id="formations" class="py-5 bg-light">
-    <div class="container">
-        <div class="row mb-5">
-            <div class="col text-center">
-                <h2 class="section-title">Nos Formations</h2>
-                <p class="lead text-muted">Découvrez notre gamme complète de formations professionnelles conçues pour vous préparer aux défis de demain</p>
-            </div>
-        </div>
-        <div class="row g-4">
-            <!-- Formation 1 -->
-            <div class="col-md-6 col-lg-4">
-                <div class="card service-card h-100">
-                    <div class="card-body p-4">
-                        <h5 class="card-title fw-bold">Initiation à l'informatique</h5>
-                        <p class="card-text text-muted">Maîtrisez les bases essentielles de l'informatique moderne et découvrez les outils numériques indispensables.</p>
-                        <p class="text-primary fw-semibold">Fondamental pour tous les secteurs professionnels</p>
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="duration-badge">2 semaines</span>
-                            <span class="price-tag">20$</span>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Pays</label>
+                            <select class="form-select" name="pays">
+                                <option value="">Sélectionnez votre pays</option>
+                                <option value="france">France</option>
+                                <option value="rdc">République Démocratique du Congo</option>
+                                <option value="belgique">Belgique</option>
+                                <option value="suisse">Suisse</option>
+                                <option value="canada">Canada</option>
+                                <option value="autre">Autre</option>
+                            </select>
                         </div>
-                        <a href="/inscription?formation=1" class="btn btn-primary w-100">S'inscrire</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Formation 2 -->
-            <div class="col-md-6 col-lg-4">
-                <div class="card service-card h-100">
-                    <div class="card-body p-4">
-                        <h5 class="card-title fw-bold">Programmation Web & Mobile</h5>
-                        <p class="card-text text-muted">Apprenez HTML, CSS, JavaScript, Python, SQL et React Native pour créer des applications complètes.</p>
-                        <p class="text-primary fw-semibold">Compétences très demandées sur le marché</p>
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="duration-badge">4 semaines</span>
-                            <span class="price-tag">30$</span>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Profession</label>
+                            <input type="text" class="form-control" name="profession" placeholder="Votre profession actuelle">
                         </div>
-                        <a href="/inscription?formation=2" class="btn btn-primary w-100">S'inscrire</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Formation 3 -->
-            <div class="col-md-6 col-lg-4">
-                <div class="card service-card h-100">
-                    <div class="card-body p-4">
-                        <h5 class="card-title fw-bold">Marketing Digital & E-commerce</h5>
-                        <p class="card-text text-muted">Développez votre présence en ligne et maîtrisez les stratégies de vente digitale.</p>
-                        <p class="text-primary fw-semibold">Essentiel pour la croissance des entreprises</p>
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="duration-badge">3 semaines</span>
-                            <span class="price-tag">15$</span>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Formations d'intérêt</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="interets[]" value="developpement" id="dev">
+                                <label class="form-check-label" for="dev">Développement Web & Mobile</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="interets[]" value="marketing" id="marketing">
+                                <label class="form-check-label" for="marketing">Marketing Digital</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="interets[]" value="design" id="design">
+                                <label class="form-check-label" for="design">Design Graphique</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="interets[]" value="ia" id="ia">
+                                <label class="form-check-label" for="ia">Intelligence Artificielle</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="interets[]" value="langues" id="langues">
+                                <label class="form-check-label" for="langues">Langues</label>
+                            </div>
                         </div>
-                        <a href="/inscription?formation=3" class="btn btn-primary w-100">S'inscrire</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Formation 4 -->
-            <div class="col-md-6 col-lg-4">
-                <div class="card service-card h-100">
-                    <div class="card-body p-4">
-                        <h5 class="card-title fw-bold">Graphisme (Canva & Photoshop)</h5>
-                        <p class="card-text text-muted">Créez des visuels professionnels et développez votre créativité avec les outils de design.</p>
-                        <p class="text-primary fw-semibold">Indispensable pour la communication visuelle</p>
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="duration-badge">2 semaines</span>
-                            <span class="price-tag">20$</span>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Niveau d'études</label>
+                            <select class="form-select" name="niveau_etudes">
+                                <option value="">Sélectionnez votre niveau</option>
+                                <option value="secondaire">Secondaire</option>
+                                <option value="bac">Baccalauréat</option>
+                                <option value="licence">Licence</option>
+                                <option value="master">Master</option>
+                                <option value="doctorat">Doctorat</option>
+                                <option value="autre">Autre</option>
+                            </select>
                         </div>
-                        <a href="/inscription?formation=4" class="btn btn-primary w-100">S'inscrire</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Formation 5 -->
-            <div class="col-md-6 col-lg-4">
-                <div class="card service-card h-100">
-                    <div class="card-body p-4">
-                        <h5 class="card-title fw-bold">Maîtrise de l'intelligence artificielle et ses applications</h5>
-                        <p class="card-text text-muted">Maîtrisez les bases essentielles de l'IA et découvrez comment vous en servir dans votre domaine.</p>
-                        <p class="text-primary fw-semibold">Fondamental pour tous les domaines</p>
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="duration-badge">3 semaines</span>
-                            <span class="price-tag">249€</span>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Comment nous avez-vous connu ?</label>
+                            <select class="form-select" name="source">
+                                <option value="">Sélectionnez une option</option>
+                                <option value="recherche">Recherche en ligne</option>
+                                <option value="reseau">Réseaux sociaux</option>
+                                <option value="recommandation">Recommandation</option>
+                                <option value="publicite">Publicité</option>
+                                <option value="autre">Autre</option>
+                            </select>
                         </div>
-                        <a href="/inscription?formation=5" class="btn btn-primary w-100">S'inscrire</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Formation 6 -->
-            <div class="col-md-6 col-lg-4">
-                <div class="card service-card h-100">
-                    <div class="card-body p-4">
-                        <h5 class="card-title fw-bold">Anglais Pratique Professionnel</h5>
-                        <p class="card-text text-muted">Améliorez votre anglais professionnel pour exceller dans un environnement international.</p>
-                        <p class="text-primary fw-semibold">Ouverture vers des opportunités globales</p>
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="duration-badge">4 semaines</span>
-                            <span class="price-tag">15$</span>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" name="newsletter" id="newsletter">
+                            <label class="form-check-label" for="newsletter">
+                                Je souhaite recevoir la newsletter et les offres promotionnelles
+                            </label>
                         </div>
-                        <a href="/inscription?formation=6" class="btn btn-primary w-100">S'inscrire</a>
-                    </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" name="accept_conditions" required>
+                            <label class="form-check-label">
+                                J'accepte les <a href="#" class="text-accent">conditions d'utilisation</a> et la <a href="#" class="text-accent">politique de confidentialité</a> *
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="soumettreInscription()">
+                        <div class="loading-spinner" id="spinner-register"></div>
+                        <i class="fas fa-user-plus me-2"></i>Créer mon compte
+                    </button>
                 </div>
             </div>
         </div>
     </div>
-</section>
 
-    <!-- Section Services -->
-    <section id="services" class="py-5">
+    <!-- Le reste du code (sections formations, services, etc.) reste inchangé -->
+    <!-- Section Formations -->
+     <!-- Section Formations -->
+    <section id="formations" class="py-5 bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col text-center">
+                    <h2 class="section-title">Nos Formations</h2>
+                    <p class="lead text-muted">Découvrez notre gamme complète de formations professionnelles conçues pour vous préparer aux défis de demain</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <!-- Formation 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold">Initiation à l'informatique</h5>
+                            <p class="card-text text-muted">Maîtrisez les bases essentielles de l'informatique moderne et découvrez les outils numériques indispensables.</p>
+                            <p class="text-primary fw-semibold">Fondamental pour tous les secteurs professionnels</p>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="duration-badge">2 semaines</span>
+                                <span class="price-tag">20$</span>
+                            </div>
+                            <a href="/inscription?formation=1" class="btn btn-primary w-100">S'inscrire</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formation 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold">Programmation Web & Mobile</h5>
+                            <p class="card-text text-muted">Apprenez HTML, CSS, JavaScript, Python, SQL et React Native pour créer des applications complètes.</p>
+                            <p class="text-primary fw-semibold">Compétences très demandées sur le marché</p>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="duration-badge">4 semaines</span>
+                                <span class="price-tag">30$</span>
+                            </div>
+                            <a href="/inscription?formation=2" class="btn btn-primary w-100">S'inscrire</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formation 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold">Marketing Digital & E-commerce</h5>
+                            <p class="card-text text-muted">Développez votre présence en ligne et maîtrisez les stratégies de vente digitale.</p>
+                            <p class="text-primary fw-semibold">Essentiel pour la croissance des entreprises</p>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="duration-badge">3 semaines</span>
+                                <span class="price-tag">15$</span>
+                            </div>
+                            <a href="/inscription?formation=3" class="btn btn-primary w-100">S'inscrire</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formation 4 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold">Graphisme (Canva & Photoshop)</h5>
+                            <p class="card-text text-muted">Créez des visuels professionnels et développez votre créativité avec les outils de design.</p>
+                            <p class="text-primary fw-semibold">Indispensable pour la communication visuelle</p>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="duration-badge">4 semaines</span>
+                                <span class="price-tag">20$</span>
+                            </div>
+                            <a href="/inscription?formation=4" class="btn btn-primary w-100">S'inscrire</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formation 5 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold">Maîtrise de l'intelligence artificielle et ses applications</h5>
+                            <p class="card-text text-muted">Maîtrisez les bases essentielles de l'IA et découvrez comment vous en servir dans votre domaine.</p>
+                            <p class="text-primary fw-semibold">Fondamental pour tous les domaines</p>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="duration-badge">3 semaines</span>
+                                <span class="price-tag">50$</span>
+                            </div>
+                            <a href="/inscription?formation=5" class="btn btn-primary w-100">S'inscrire</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formation 6 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold">Anglais Pratique Professionnel</h5>
+                            <p class="card-text text-muted">Améliorez votre anglais professionnel pour exceller dans un environnement international.</p>
+                            <p class="text-primary fw-semibold">Ouverture vers des opportunités globales</p>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="duration-badge">4 semaines</span>
+                                <span class="price-tag">15$</span>
+                            </div>
+                            <a href="/inscription?formation=6" class="btn btn-primary w-100">S'inscrire</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <section id="services" class="py-5">
         <div class="container">
             <div class="row mb-5">
                 <div class="col text-center">
@@ -545,6 +1002,9 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h4 class="text-center fw-bold">Conception d'applications Web & Mobile</h4>
                             <p class="text-muted text-center">Nous concevons des solutions digitales performantes, modernes et adaptées à vos besoins, du site vitrine à l'application mobile multiplateforme.</p>
                             <p class="text-primary fw-semibold text-center">Pour booster votre visibilité et automatiser vos processus</p>
+                            <button class="btn btn-success service-action-btn" data-bs-toggle="modal" data-bs-target="#modalApplication">
+                                <i class="fas fa-code me-2"></i>Commander une application
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -557,6 +1017,24 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h4 class="text-center fw-bold">Formations Professionnelles</h4>
                             <p class="text-muted text-center">Formez-vous aux compétences les plus recherchées : développement, marketing digital, bureautique, design graphique, et bien plus.</p>
                             <p class="text-primary fw-semibold text-center">Investissez dans votre avenir professionnel</p>
+                            <button class="btn btn-success service-action-btn" data-bs-toggle="modal" data-bs-target="#modalFormation">
+                                <i class="fas fa-graduation-cap me-2"></i>Demander une formation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                 <div class="col-md-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body p-4">
+                            <div class="feature-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h4 class="text-center fw-bold">Conception Design</h4>
+                            <p class="text-muted text-center">Obtenez les affiches, flyers, cartes de visite, maquettes et designs professionnels pour votre entreprise.</p>
+                            <p class="text-primary fw-semibold text-center">Une identité visuelle qui fait la différence</p>
+                            <button class="btn btn-success service-action-btn" data-bs-toggle="modal" data-bs-target="#modalDesign">
+                                <i class="fas fa-palette me-2"></i>Demander une conception
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -569,12 +1047,509 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h4 class="text-center fw-bold">Digitalisation & Transformation Numérique</h4>
                             <p class="text-muted text-center">Accompagne les entreprises dans leur transition digitale : numérisation des processus, automatisation, outils collaboratifs, cybersécurité.</p>
                             <p class="text-primary fw-semibold text-center">Accélérez votre croissance grâce au numérique</p>
+                            <button class="btn btn-success service-action-btn" data-bs-toggle="modal" data-bs-target="#modalDigitalisation">
+                                <i class="fas fa-sync-alt me-2"></i>Demander un audit digital
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- Modal pour Conception d'Applications -->
+    <div class="modal fade" id="modalApplication" tabindex="-1" aria-labelledby="modalApplicationLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalApplicationLabel">
+                        <i class="fas fa-laptop-code me-2"></i>Commander une Application
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formApplication">
+                        @csrf
+                        <input type="hidden" name="service_type" value="application">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Nom complet *</label>
+                                <input type="text" class="form-control" name="nom" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Entreprise</label>
+                                <input type="text" class="form-control" name="entreprise">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Email *</label>
+                                <input type="email" class="form-control" name="email" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Téléphone *</label>
+                                <input type="tel" class="form-control" name="telephone" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Type d'application *</label>
+                            <select class="form-select" name="type_application" required>
+                                <option value="">Sélectionnez le type</option>
+                                <option value="web">Application Web</option>
+                                <option value="mobile">Application Mobile</option>
+                                <option value="desktop">Application Desktop</option>
+                                <option value="fullstack">Solution Complète (Web + Mobile)</option>
+                                <option value="ecommerce">Site E-commerce</option>
+                                <option value="cms">Système de gestion de contenu</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Plateforme cible</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="plateforme[]" value="windows" id="win">
+                                <label class="form-check-label" for="win">Windows</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="plateforme[]" value="mac" id="mac">
+                                <label class="form-check-label" for="mac">MacOS</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="plateforme[]" value="ios" id="ios">
+                                <label class="form-check-label" for="ios">iOS</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="plateforme[]" value="android" id="android">
+                                <label class="form-check-label" for="android">Android</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="plateforme[]" value="web" id="web">
+                                <label class="form-check-label" for="web">Web Responsive</label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Fonctionnalités principales *</label>
+                            <textarea class="form-control" name="fonctionnalites" rows="3" placeholder="Décrivez les fonctionnalités principales de votre application..." required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Public cible</label>
+                            <input type="text" class="form-control" name="public_cible" placeholder="Ex: Entreprises, Particuliers, Étudiants...">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Délai souhaité</label>
+                            <select class="form-select" name="delai">
+                                <option value="">Sélectionnez un délai</option>
+                                <option value="urgent">Urgent (1-2 semaines)</option>
+                                <option value="court">Court terme (1 mois)</option>
+                                <option value="moyen">Moyen terme (2-3 mois)</option>
+                                <option value="long">Long terme (+3 mois)</option>
+                                <option value="flexible">Flexible</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Budget estimatif</label>
+                            <select class="form-select" name="budget">
+                                <option value="">Sélectionnez une fourchette</option>
+                                <option value="500-1000">500$ - 1 000$</option>
+                                <option value="1000-5000">1 000$ - 5 000$</option>
+                                <option value="5000-10000">5 000$ - 10 000$</option>
+                                <option value="10000-25000">10 000$ - 25 000$</option>
+                                <option value="25000+">+25 000$</option>
+                                <option value="a_definir">À définir</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Informations supplémentaires</label>
+                            <textarea class="form-control" name="informations_supp" rows="3" placeholder="Toute information supplémentaire utile..."></textarea>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" name="accept_conditions" required>
+                            <label class="form-check-label">
+                                J'accepte que mes données soient utilisées pour traiter ma demande *
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="soumettreFormulaire('application')">
+                        <div class="loading-spinner" id="spinner-application"></div>
+                        <i class="fas fa-paper-plane me-2"></i>Envoyer la demande
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour Formations Professionnelles -->
+    <div class="modal fade" id="modalFormation" tabindex="-1" aria-labelledby="modalFormationLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalFormationLabel">
+                        <i class="fas fa-graduation-cap me-2"></i>Demander une Formation
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formFormation">
+                        @csrf
+                        <input type="hidden" name="service_type" value="formation">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Nom complet *</label>
+                                <input type="text" class="form-control" name="nom" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Entreprise/Organisation</label>
+                                <input type="text" class="form-control" name="entreprise">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Email *</label>
+                                <input type="email" class="form-control" name="email" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Téléphone *</label>
+                                <input type="tel" class="form-control" name="telephone" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Type de formation *</label>
+                            <select class="form-select" name="type_formation" required>
+                                <option value="">Sélectionnez le type</option>
+                                <option value="individuel">Formation Individuelle</option>
+                                <option value="groupe">Formation en Groupe</option>
+                                <option value="entreprise">Formation en Entreprise</option>
+                                <option value="sur_mesure">Formation Sur Mesure</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Domaine de formation *</label>
+                            <select class="form-select" name="domaine_formation" required>
+                                <option value="">Sélectionnez un domaine</option>
+                                <option value="developpement">Développement Web & Mobile</option>
+                                <option value="marketing">Marketing Digital</option>
+                                <option value="design">Design Graphique</option>
+                                <option value="bureautique">Bureautique</option>
+                                <option value="ia">Intelligence Artificielle</option>
+                                <option value="langues">Langues</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Formation spécifique</label>
+                            <select class="form-select" name="formation_specifique">
+                                <option value="">Sélectionnez une formation</option>
+                                <option value="initiation_info">Initiation à l'informatique</option>
+                                <option value="programmation">Programmation Web & Mobile</option>
+                                <option value="marketing_digital">Marketing Digital & E-commerce</option>
+                                <option value="graphisme">Graphisme (Canva & Photoshop)</option>
+                                <option value="ia">Maîtrise de l'IA</option>
+                                <option value="anglais">Anglais Professionnel</option>
+                                <option value="autre">Autre formation</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nombre de participants</label>
+                            <input type="number" class="form-control" name="nombre_participants" min="1" value="1">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Niveau des participants</label>
+                            <select class="form-select" name="niveau">
+                                <option value="">Sélectionnez un niveau</option>
+                                <option value="debutant">Débutant</option>
+                                <option value="intermediaire">Intermédiaire</option>
+                                <option value="avance">Avancé</option>
+                                <option value="mixte">Mixte</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Objectifs de la formation *</label>
+                            <textarea class="form-control" name="objectifs" rows="3" placeholder="Quels sont vos objectifs d'apprentissage ?" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Préférence de format</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="format" value="presentiel" id="presentiel">
+                                <label class="form-check-label" for="presentiel">Présentiel</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="format" value="en_ligne" id="en_ligne">
+                                <label class="form-check-label" for="en_ligne">En ligne</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="format" value="hybride" id="hybride">
+                                <label class="form-check-label" for="hybride">Hybride</label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Disponibilités</label>
+                            <textarea class="form-control" name="disponibilites" rows="2" placeholder="Vos disponibilités pour la formation..."></textarea>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" name="accept_conditions" required>
+                            <label class="form-check-label">
+                                J'accepte que mes données soient utilisées pour traiter ma demande *
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="soumettreFormulaire('formation')">
+                        <div class="loading-spinner" id="spinner-formation"></div>
+                        <i class="fas fa-paper-plane me-2"></i>Envoyer la demande
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour Design -->
+    <div class="modal fade" id="modalDesign" tabindex="-1" aria-labelledby="modalDesignLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalDesignLabel">
+                        <i class="fas fa-palette me-2"></i>Demander une Conception Design
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formDesign">
+                        @csrf
+                        <input type="hidden" name="service_type" value="design">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Nom complet *</label>
+                                <input type="text" class="form-control" name="nom" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Entreprise</label>
+                                <input type="text" class="form-control" name="entreprise">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Email *</label>
+                                <input type="email" class="form-control" name="email" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Téléphone *</label>
+                                <input type="tel" class="form-control" name="telephone" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Type de design *</label>
+                            <select class="form-select" name="type_design" required>
+                                <option value="">Sélectionnez le type</option>
+                                <option value="affiche">Affiche</option>
+                                <option value="flyer">Flyer</option>
+                                <option value="carte_visite">Carte de visite</option>
+                                <option value="logo">Logo</option>
+                                <option value="maquette">Maquette de site</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Description du projet *</label>
+                            <textarea class="form-control" name="description" rows="3" placeholder="Décrivez votre projet de design..." required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Style souhaité</label>
+                            <select class="form-select" name="style">
+                                <option value="">Sélectionnez un style</option>
+                                <option value="moderne">Moderne</option>
+                                <option value="classique">Classique</option>
+                                <option value="minimaliste">Minimaliste</option>
+                                <option value="corporate">Corporate</option>
+                                <option value="creatif">Créatif</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Couleurs préférées</label>
+                            <input type="text" class="form-control" name="couleurs" placeholder="Ex: Bleu, blanc, rouge">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Délai souhaité</label>
+                            <select class="form-select" name="delai">
+                                <option value="">Sélectionnez un délai</option>
+                                <option value="urgent">Urgent (24-48h)</option>
+                                <option value="court">Court terme (1 semaine)</option>
+                                <option value="moyen">Moyen terme (2-3 semaines)</option>
+                                <option value="long">Long terme (+1 mois)</option>
+                            </select>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" name="accept_conditions" required>
+                            <label class="form-check-label">
+                                J'accepte que mes données soient utilisées pour traiter ma demande *
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="soumettreFormulaire('design')">
+                        <div class="loading-spinner" id="spinner-design"></div>
+                        <i class="fas fa-paper-plane me-2"></i>Envoyer la demande
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour Digitalisation -->
+    <div class="modal fade" id="modalDigitalisation" tabindex="-1" aria-labelledby="modalDigitalisationLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalDigitalisationLabel">
+                        <i class="fas fa-sync-alt me-2"></i>Demander un Audit Digital
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formDigitalisation">
+                        @csrf
+                        <input type="hidden" name="service_type" value="digitalisation">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Nom complet *</label>
+                                <input type="text" class="form-control" name="nom" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Entreprise *</label>
+                                <input type="text" class="form-control" name="entreprise" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Email *</label>
+                                <input type="email" class="form-control" name="email" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Téléphone *</label>
+                                <input type="tel" class="form-control" name="telephone" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Secteur d'activité *</label>
+                            <select class="form-select" name="secteur" required>
+                                <option value="">Sélectionnez un secteur</option>
+                                <option value="commerce">Commerce</option>
+                                <option value="services">Services</option>
+                                <option value="industrie">Industrie</option>
+                                <option value="sante">Santé</option>
+                                <option value="education">Éducation</option>
+                                <option value="banque">Banque/Finance</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Taille de l'entreprise</label>
+                            <select class="form-select" name="taille_entreprise">
+                                <option value="">Sélectionnez la taille</option>
+                                <option value="tpe">TPE (1-9 employés)</option>
+                                <option value="pme">PME (10-49 employés)</option>
+                                <option value="eti">ETI (50-249 employés)</option>
+                                <option value="ge">Grande Entreprise (+250 employés)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Services de digitalisation souhaités *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="services[]" value="audit" id="audit">
+                                <label class="form-check-label" for="audit">Audit digital complet</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="services[]" value="site_web" id="site_web">
+                                <label class="form-check-label" for="site_web">Création site web</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="services[]" value="ecommerce" id="ecommerce">
+                                <label class="form-check-label" for="ecommerce">Solution e-commerce</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="services[]" value="crm" id="crm">
+                                <label class="form-check-label" for="crm">CRM et gestion client</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="services[]" value="automatisation" id="automatisation">
+                                <label class="form-check-label" for="automatisation">Automatisation des processus</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="services[]" value="cloud" id="cloud">
+                                <label class="form-check-label" for="cloud">Migration vers le cloud</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="services[]" value="cybersecurite" id="cybersecurite">
+                                <label class="form-check-label" for="cybersecurite">Cybersécurité</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="services[]" value="formation" id="formation_digi">
+                                <label class="form-check-label" for="formation_digi">Formation des équipes</label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Niveau actuel de digitalisation</label>
+                            <select class="form-select" name="niveau_digitalisation">
+                                <option value="">Sélectionnez le niveau</option>
+                                <option value="debutant">Débutant (peu d'outils digitaux)</option>
+                                <option value="intermediaire">Intermédiaire (quelques outils)</option>
+                                <option value="avance">Avancé (bonne maîtrise)</option>
+                                <option value="expert">Expert (très digitalisé)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Problématiques actuelles *</label>
+                            <textarea class="form-control" name="problematiques" rows="3" placeholder="Quels sont vos défis actuels ? Quels problèmes souhaitez-vous résoudre ?" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Objectifs de digitalisation *</label>
+                            <textarea class="form-control" name="objectifs" rows="3" placeholder="Que souhaitez-vous accomplir avec la digitalisation ?" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Budget estimatif</label>
+                            <select class="form-select" name="budget">
+                                <option value="">Sélectionnez une fourchette</option>
+                                <option value="1000-5000">1 000$ - 5 000$</option>
+                                <option value="5000-15000">5 000$ - 15 000$</option>
+                                <option value="15000-30000">15 000$ - 30 000$</option>
+                                <option value="30000+">+30 000$</option>
+                                <option value="a_definir">À définir après audit</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Délai souhaité</label>
+                            <select class="form-select" name="delai">
+                                <option value="">Sélectionnez un délai</option>
+                                <option value="urgent">Urgent (1-2 mois)</option>
+                                <option value="court">Court terme (3-6 mois)</option>
+                                <option value="moyen">Moyen terme (6-12 mois)</option>
+                                <option value="long">Long terme (+1 an)</option>
+                            </select>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" name="accept_conditions" required>
+                            <label class="form-check-label">
+                                J'accepte que mes données soient utilisées pour traiter ma demande *
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="soumettreFormulaire('digitalisation')">
+                        <div class="loading-spinner" id="spinner-digitalisation"></div>
+                        <i class="fas fa-paper-plane me-2"></i>Envoyer la demande
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Section Pourquoi Nous Choisir -->
     <section id="presentation" class="py-5 bg-light">
@@ -637,8 +1612,6 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </section>
-
-  
 
     <!-- Section Contact -->
     <section id="contact" class="contact-section py-5">
@@ -749,7 +1722,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     <ul class="list-unstyled">
                         <li><a href="#accueil" class="text-light text-decoration-none">Accueil</a></li>
                         <li><a href="#formations" class="text-light text-decoration-none">Formations</a></li>
-                        <li><a href="#privacy" class="text-light text-decoration-none">Privacy</a></li>
                         <li><a href="#contact" class="text-light text-decoration-none">Contact</a></li>
                     </ul>
                 </div>
@@ -808,6 +1780,212 @@ document.addEventListener('DOMContentLoaded', function() {
                         block: 'start'
                     });
                 }
+            });
+        });
+
+
+    <!-- Bootstrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Smooth scroll pour les ancres
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fonction pour soumettre l'inscription
+       // Fonction pour soumettre l'inscription
+function soumettreInscription() {
+    const formulaire = document.getElementById('registerForm');
+    const spinner = document.getElementById('spinner-register');
+    const submitBtn = event.target;
+    
+    // Validation côté client
+    const password = formulaire.querySelector('input[name="password"]').value;
+    const passwordConfirmation = formulaire.querySelector('input[name="password_confirmation"]').value;
+    
+    if (password !== passwordConfirmation) {
+        alert('Les mots de passe ne correspondent pas.');
+        return;
+    }
+    
+    if (formulaire.checkValidity()) {
+        // Afficher le spinner et désactiver le bouton
+        spinner.style.display = 'inline-block';
+        submitBtn.disabled = true;
+        
+        // Récupérer les données du formulaire
+        const formData = new FormData(formulaire);
+        
+        // Convertir les cases à cocher en tableau
+        const interets = [];
+        formulaire.querySelectorAll('input[name="interets[]"]:checked').forEach(checkbox => {
+            interets.push(checkbox.value);
+        });
+        formData.set('interets', JSON.stringify(interets));
+        
+        // Envoyer les données au serveur
+        fetch('/register', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            // Cacher le spinner et réactiver le bouton
+            spinner.style.display = 'none';
+            submitBtn.disabled = false;
+            
+            if (data.success) {
+                alert(data.message);
+                
+                // Fermer le modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('registerModal'));
+                modal.hide();
+                
+                // Réinitialiser le formulaire
+                formulaire.reset();
+                
+                // Rediriger vers la page de profil ou dashboard
+                setTimeout(() => {
+                    window.location.href = '/mon-compte';
+                }, 2000);
+                
+            } else {
+                let errorMessage = 'Erreur lors de la création du compte';
+                if (data.errors) {
+                    errorMessage += ': ' + Object.values(data.errors).flat().join(', ');
+                } else if (data.message) {
+                    errorMessage = data.message;
+                }
+                alert(errorMessage);
+            }
+        })
+        .catch(error => {
+            // Cacher le spinner et réactiver le bouton
+            spinner.style.display = 'none';
+            submitBtn.disabled = false;
+            
+            console.error('Error:', error);
+            alert('Une erreur est survenue lors de la création de votre compte.');
+        });
+    } else {
+        alert('Veuillez remplir tous les champs obligatoires (*) et accepter les conditions.');
+    }
+}
+
+// Validation en temps réel de l'email
+document.addEventListener('DOMContentLoaded', function() {
+    const emailInput = document.querySelector('input[name="email"]');
+    if (emailInput) {
+        emailInput.addEventListener('blur', function() {
+            const email = this.value;
+            if (email && email.includes('@')) {
+                fetch('/check-email', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    },
+                    body: JSON.stringify({ email: email })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (!data.valid) {
+                        this.setCustomValidity(data.message);
+                        this.reportValidity();
+                    } else {
+                        this.setCustomValidity('');
+                    }
+                });
+            }
+        });
+    }
+});
+
+        // Fonction pour soumettre les formulaires de service avec AJAX
+        function soumettreFormulaire(type) {
+            const formulaire = document.getElementById(`form${type.charAt(0).toUpperCase() + type.slice(1)}`);
+            const spinner = document.getElementById(`spinner-${type}`);
+            const submitBtn = event.target;
+            
+            if (formulaire.checkValidity()) {
+                // Afficher le spinner et désactiver le bouton
+                spinner.style.display = 'inline-block';
+                submitBtn.disabled = true;
+                
+                // Récupérer les données du formulaire
+                const formData = new FormData(formulaire);
+                
+                // Envoyer les données au serveur
+                fetch('/service-request', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                        'Accept': 'application/json'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    // Cacher le spinner et réactiver le bouton
+                    spinner.style.display = 'none';
+                    submitBtn.disabled = false;
+                    
+                    if (data.success) {
+                        alert(data.message);
+                        
+                        // Fermer le modal
+                        const modal = bootstrap.Modal.getInstance(document.getElementById(`modal${type.charAt(0).toUpperCase() + type.slice(1)}`));
+                        modal.hide();
+                        
+                        // Réinitialiser le formulaire
+                        formulaire.reset();
+                    } else {
+                        alert('Erreur: ' + (data.message || 'Une erreur est survenue'));
+                    }
+                })
+                .catch(error => {
+                    // Cacher le spinner et réactiver le bouton
+                    spinner.style.display = 'none';
+                    submitBtn.disabled = false;
+                    
+                    console.error('Error:', error);
+                    alert('Une erreur est survenue lors de l\'envoi de votre demande.');
+                });
+            } else {
+                alert('Veuillez remplir tous les champs obligatoires (*)');
+            }
+        }
+
+        // Configuration du carrousel
+        document.addEventListener('DOMContentLoaded', function() {
+            const carousel = new bootstrap.Carousel('#heroCarousel', {
+                interval: 5000,
+                pause: 'hover',
+                wrap: true,
+                touch: true
+            });
+            
+            carousel._element.addEventListener('slide.bs.carousel', function(e) {
+                const nextSlide = e.relatedTarget;
+                const items = nextSlide.querySelectorAll('h1, p, .btn');
+                
+                items.forEach((item, index) => {
+                    item.style.animationDelay = `${index * 0.2}s`;
+                });
             });
         });
     </script>

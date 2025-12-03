@@ -3,6 +3,9 @@
 use App\Http\Controllers\InscriptionController;
 use App\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ServiceRequestController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\UserController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -12,15 +15,27 @@ Route::get('/home', function () {
     return view('home');
 });
 
-// Routes d'inscription
-Route::get('/inscription/{formation}', [InscriptionController::class, 'show'])->name('inscription.show');
+// Routes d'inscription simplifiées
+Route::get('/inscription', [InscriptionController::class, 'show'])->name('inscription.show');
 Route::post('/inscription/process', [InscriptionController::class, 'process'])->name('inscription.process');
 
-// Routes de paiement
-Route::post('/payment/process', [PaymentController::class, 'processPayment'])->name('payment.process');
-Route::get('/payment/success/{transaction}', [PaymentController::class, 'success'])->name('payment.success');
-Route::get('/payment/error/{transaction}', [PaymentController::class, 'error'])->name('payment.error');
-Route::post('/payment/webhook/maishapay', [PaymentController::class, 'webhook'])->name('payment.webhook.maishapay');
+
+// Routes d'enregistrement des utilisateurs
+
+Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
+Route::post('/register', [RegisterController::class, 'register'])->name('register.submit');
+Route::post('/check-email', [RegisterController::class, 'checkEmail'])->name('check.email');
+
+// Routes pour les demandes de service
+Route::post('/service-request', [ServiceRequestController::class, 'store'])->name('service-request.store');
+
+// Routes protégées pour les utilisateurs connectés
+Route::middleware(['auth'])->group(function () {
+    Route::get('/mon-compte', [UserController::class, 'dashboard'])->name('user.dashboard');
+    Route::get('/mon-profil', [UserController::class, 'profile'])->name('user.profile');
+    Route::post('/mon-profil', [UserController::class, 'updateProfile'])->name('user.profile.update');
+});
+
 // Route pour la confirmation
 Route::get('/confirmation', function () {
     return view('confirmation');
