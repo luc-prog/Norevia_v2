@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ServiceRequestController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\Auth\AuthController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -34,6 +35,30 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/mon-compte', [UserController::class, 'dashboard'])->name('user.dashboard');
     Route::get('/mon-profil', [UserController::class, 'profile'])->name('user.profile');
     Route::post('/mon-profil', [UserController::class, 'updateProfile'])->name('user.profile.update');
+});
+
+// Routes d'authentification
+Route::prefix('auth')->group(function () {
+    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
+    Route::post('/check-email', [AuthController::class, 'checkEmailAvailability']);
+    Route::post('/email/verify', [AuthController::class, 'verifyEmail']);
+    Route::post('/email/resend', [AuthController::class, 'resendVerificationCode']);
+    Route::post('/password/email', [AuthController::class, 'sendPasswordResetCode']);
+    Route::post('/password/verify', [AuthController::class, 'verifyPasswordResetCode']);
+    Route::post('/password/reset', [AuthController::class, 'resetPassword']);
+});
+
+// Routes protégées
+Route::middleware(['auth:sanctum'])->group(function () {
+    Route::get('/user', function (Request $request) {
+        return response()->json($request->user());
+    });
+    
+    Route::get('/mon-compte', function () {
+        return view('mon-compte');
+    });
 });
 
 // Route pour la confirmation

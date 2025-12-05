@@ -40,6 +40,211 @@
             padding: 15px 0;
             transition: all 0.3s ease;
         }
+
+         /* Modal d'authentification */
+    .auth-modal {
+        background: linear-gradient(135deg, var(--bg-card) 0%, var(--primary-color) 100%);
+    }
+    
+    .auth-tabs {
+        border-bottom: 1px solid var(--border-color);
+        margin-bottom: 1.5rem;
+    }
+    
+    .auth-tabs .nav-link {
+        color: var(--text-muted) !important;
+        border: none;
+        border-bottom: 3px solid transparent;
+        padding: 10px 20px;
+        font-weight: 500;
+        margin: 0;
+        background: transparent;
+    }
+    
+    .auth-tabs .nav-link.active {
+        color: var(--accent-color) !important;
+        border-bottom-color: var(--accent-color);
+        background: transparent;
+    }
+    
+    .auth-form-section {
+        display: none;
+        animation: fadeIn 0.5s ease;
+    }
+    
+    .auth-form-section.active {
+        display: block;
+    }
+    
+    .social-login {
+        text-align: center;
+        margin: 20px 0;
+    }
+    
+    .social-login .btn {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 5px;
+        font-size: 1.2rem;
+    }
+    
+    .divider {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        margin: 20px 0;
+        color: var(--text-muted);
+    }
+    
+    .divider::before,
+    .divider::after {
+        content: '';
+        flex: 1;
+        border-bottom: 1px solid var(--border-color);
+    }
+    
+    .divider span {
+        padding: 0 15px;
+    }
+    
+    /* Form steps */
+    .form-step {
+        display: none;
+        animation: slideInRight 0.5s ease;
+    }
+    
+    .form-step.active {
+        display: block;
+    }
+    
+    /* Verification code input */
+    .verification-code {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 20px 0;
+    }
+    
+    .verification-code input {
+        width: 50px;
+        height: 60px;
+        text-align: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+        border: 2px solid var(--border-color);
+        border-radius: 4px;
+        background: rgba(255,255,255,0.05);
+        color: var(--text-light);
+    }
+    
+    .verification-code input:focus {
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
+        outline: none;
+    }
+    
+    /* Password strength indicator */
+    .password-strength {
+        height: 4px;
+        background: var(--border-color);
+        margin-top: 5px;
+        border-radius: 2px;
+        overflow: hidden;
+    }
+    
+    .password-strength-bar {
+        height: 100%;
+        width: 0%;
+        transition: width 0.3s ease, background-color 0.3s ease;
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    @keyframes slideInRight {
+        from { 
+            opacity: 0;
+            transform: translateX(20px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    /* Loading states */
+    .btn-loading {
+        position: relative;
+        color: transparent !important;
+    }
+    
+    .btn-loading::after {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        top: 50%;
+        left: 50%;
+        margin-left: -10px;
+        margin-top: -10px;
+        border: 2px solid rgba(255,255,255,0.3);
+        border-top: 2px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+    
+    /* Success/Error messages */
+    .alert-auth {
+        border-radius: 4px;
+        padding: 12px 15px;
+        margin-bottom: 20px;
+        border-left: 4px solid;
+    }
+    
+    .alert-success {
+        background: rgba(40, 167, 69, 0.1);
+        border-left-color: #28a745;
+        color: #d4edda;
+    }
+    
+    .alert-error {
+        background: rgba(220, 53, 69, 0.1);
+        border-left-color: #dc3545;
+        color: #f8d7da;
+    }
+    
+    .alert-info {
+        background: rgba(23, 162, 184, 0.1);
+        border-left-color: #17a2b8;
+        color: #d1ecf1;
+    }
+    
+    /* Resend code link */
+    .resend-link {
+        cursor: pointer;
+        text-decoration: none;
+        color: var(--accent-color);
+        font-weight: 500;
+    }
+    
+    .resend-link:hover {
+        text-decoration: underline;
+    }
+    
+    .resend-link.disabled {
+        color: var(--text-muted);
+        cursor: not-allowed;
+        text-decoration: none;
+    }
+
+        
         
         .navbar-brand {
             font-weight: 700;
@@ -600,16 +805,461 @@
                     </li>
                 </ul>
                 <div class="nav-buttons">
-                    <a class="btn btn-register" href="#" data-bs-toggle="modal" data-bs-target="#registerModal">
-                        <i class="fas fa-user-plus me-2"></i>S'enregistrer
-                    </a>
-                    <a class="btn btn-primary" href="#contact">
-                        <i class="fas fa-comments me-2"></i>Nous contacter
+    <a class="btn btn-primary" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">
+        <i class="fas fa-sign-in-alt me-2"></i>Se Connecter
+    </a>
+    <a class="btn btn-success" href="#contact">
+        <i class="fas fa-comments me-2"></i>Nous contacter
+    </a>
+</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Modal Principal d'Authentification -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content auth-modal">
+            <div class="modal-header">
+                <h5 class="modal-title" id="loginModalLabel">
+                    <i class="fas fa-user-circle me-2"></i>Bienvenue sur NOREVIA
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                <div class="container-fluid">
+                    <div class="row">
+                        <!-- Section d'illustration -->
+                        <div class="col-md-6 d-none d-md-block p-5" style="background: linear-gradient(135deg, rgba(139,0,0,0.1) 0%, rgba(0,0,0,0.2) 100%);">
+                            <div class="text-center mt-5">
+                                <i class="fas fa-graduation-cap display-1 text-accent mb-4"></i>
+                                <h4 class="fw-bold mb-3">Votre succès commence ici</h4>
+                                <p class="text-muted">Rejoignez notre communauté de plus de 1500 apprenants et développez vos compétences professionnelles.</p>
+                                
+                                <div class="mt-5">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="fas fa-check-circle text-success me-3"></i>
+                                        <span>Formations certifiantes</span>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="fas fa-check-circle text-success me-3"></i>
+                                        <span>Accompagnement personnalisé</span>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-check-circle text-success me-3"></i>
+                                        <span>Support 24/7</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Section des formulaires -->
+                        <div class="col-md-6 p-5">
+                            <!-- Tabs pour Connexion/Inscription -->
+                            <ul class="nav nav-tabs auth-tabs" id="authTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login-form" type="button">
+                                        <i class="fas fa-sign-in-alt me-2"></i>Connexion
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register-form" type="button">
+                                        <i class="fas fa-user-plus me-2"></i>Inscription
+                                    </button>
+                                </li>
+                            </ul>
+                            
+                            <div class="tab-content mt-4">
+                                <!-- Formulaire de Connexion -->
+                                <div class="tab-pane fade show active" id="login-form" role="tabpanel">
+                                    <div id="loginAlert"></div>
+                                    <form id="loginForm">
+                                        @csrf
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold">Adresse Email *</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                                <input type="email" class="form-control" name="email" placeholder="votre@email.com" required>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold">Mot de passe *</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                                <input type="password" class="form-control" name="password" id="loginPassword" required>
+                                                <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('loginPassword')">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </div>
+                                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" name="remember" id="remember">
+                                                    <label class="form-check-label small" for="remember">Se souvenir de moi</label>
+                                                </div>
+                                                <a href="#" class="small text-accent" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal" data-bs-dismiss="modal">
+                                                    Mot de passe oublié ?
+                                                </a>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="d-grid mb-3">
+                                            <button type="submit" class="btn btn-primary btn-lg">
+                                                <i class="fas fa-sign-in-alt me-2"></i>Se Connecter
+                                            </button>
+                                        </div>
+                                        
+                                        <div class="divider">
+                                            <span>Ou continuer avec</span>
+                                        </div>
+                                        
+                                        <div class="social-login">
+                                            <button type="button" class="btn btn-outline-primary">
+                                                <i class="fab fa-google"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-outline-primary">
+                                                <i class="fab fa-facebook-f"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-outline-primary">
+                                                <i class="fab fa-twitter"></i>
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                                
+                                <!-- Formulaire d'Inscription -->
+                                <div class="tab-pane fade" id="register-form" role="tabpanel">
+                                    <div id="registerAlert"></div>
+                                    <form id="registerForm">
+                                        @csrf
+                                        <div class="form-step active" id="step1">
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold">Nom complet *</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                                    <input type="text" class="form-control" name="nom_complet" placeholder="John Doe" required>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold">Adresse Email *</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                                    <input type="email" class="form-control" name="email" placeholder="votre@email.com" required>
+                                                    <button class="btn btn-outline-secondary" type="button" onclick="checkEmailAvailability()">
+                                                        <i class="fas fa-check"></i>
+                                                    </button>
+                                                </div>
+                                                <small id="emailCheck" class="d-none"></small>
+                                            </div>
+                                            
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label fw-semibold">Mot de passe *</label>
+                                                    <div class="input-group">
+                                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                                        <input type="password" class="form-control" name="password" id="regPassword" required onkeyup="checkPasswordStrength(this.value)">
+                                                    </div>
+                                                    <div class="password-strength mt-2">
+                                                        <div class="password-strength-bar" id="passwordStrengthBar"></div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label fw-semibold">Confirmer *</label>
+                                                    <div class="input-group">
+                                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                                        <input type="password" class="form-control" name="password_confirmation" id="regPasswordConfirm" required>
+                                                        <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('regPasswordConfirm')">
+                                                            <i class="fas fa-eye"></i>
+                                                        </button>
+                                                    </div>
+                                                    <small id="passwordMatch" class="d-none"></small>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="form-check mb-4">
+                                                <input class="form-check-input" type="checkbox" name="accept_terms" id="acceptTerms" required>
+                                                <label class="form-check-label small" for="acceptTerms">
+                                                    J'accepte les <a href="#" class="text-accent">conditions d'utilisation</a> et la <a href="#" class="text-accent">politique de confidentialité</a> *
+                                                </label>
+                                            </div>
+                                            
+                                            <div class="d-grid">
+                                                <button type="button" class="btn btn-primary" onclick="nextStep(2)">
+                                                    Continuer <i class="fas fa-arrow-right ms-2"></i>
+                                                </button>
+                                            </div>
+                                            
+                                            <div class="text-center mt-3">
+                                                <small class="text-muted">
+                                                    Vous avez déjà un compte ? 
+                                                    <a href="#" class="text-accent" onclick="switchToLogin()">Connectez-vous</a>
+                                                </small>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Étape 2 : Informations supplémentaires -->
+                                        <div class="form-step" id="step2">
+                                            <h6 class="mb-4"><i class="fas fa-info-circle me-2"></i>Informations supplémentaires</h6>
+                                            
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">Téléphone</label>
+                                                    <div class="input-group">
+                                                        <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                                        <input type="tel" class="form-control" name="telephone" placeholder="+243 000 000 000">
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">Pays</label>
+                                                    <select class="form-select" name="pays">
+                                                        <option value="">Sélectionner</option>
+                                                        <option value="cd">RDC</option>
+                                                        <option value="fr">France</option>
+                                                        <option value="be">Belgique</option>
+                                                        <option value="ch">Suisse</option>
+                                                        <option value="ca">Canada</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mb-3">
+                                                <label class="form-label">Profession</label>
+                                                <input type="text" class="form-control" name="profession" placeholder="Votre profession">
+                                            </div>
+                                            
+                                            <div class="mb-3">
+                                                <label class="form-label">Intérêts de formation</label>
+                                                <select class="form-select" name="interet" multiple>
+                                                    <option value="dev">Développement Web</option>
+                                                    <option value="marketing">Marketing Digital</option>
+                                                    <option value="design">Design Graphique</option>
+                                                    <option value="ia">Intelligence Artificielle</option>
+                                                    <option value="langues">Langues</option>
+                                                </select>
+                                            </div>
+                                            
+                                            <div class="d-flex justify-content-between mt-4">
+                                                <button type="button" class="btn btn-outline-secondary" onclick="prevStep(1)">
+                                                    <i class="fas fa-arrow-left me-2"></i>Retour
+                                                </button>
+                                                <button type="submit" class="btn btn-primary">
+                                                    <i class="fas fa-user-plus me-2"></i>S'inscrire
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Mot de Passe Oublié -->
+<div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content auth-modal">
+            <div class="modal-header">
+                <h5 class="modal-title" id="forgotPasswordModalLabel">
+                    <i class="fas fa-key me-2"></i>Réinitialisation du mot de passe
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="auth-form-section active" id="forgotPasswordStep1">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-lock fa-3x text-accent mb-3"></i>
+                        <p class="text-muted">Entrez votre adresse email pour recevoir un code de réinitialisation</p>
+                    </div>
+                    
+                    <form id="forgotPasswordForm">
+                        @csrf
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Adresse Email *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                <input type="email" class="form-control" name="email" placeholder="votre@email.com" required>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane me-2"></i>Envoyer le code
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="text-center">
+                        <a href="#" class="text-accent" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">
+                            <i class="fas fa-arrow-left me-1"></i>Retour à la connexion
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="auth-form-section" id="forgotPasswordStep2">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-mail-bulk fa-3x text-accent mb-3"></i>
+                        <p class="text-muted">Entrez le code de vérification envoyé à votre email</p>
+                    </div>
+                    
+                    <form id="verifyCodeForm">
+                        @csrf
+                        <input type="hidden" name="email" id="verificationEmail">
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Code de vérification *</label>
+                            <div class="verification-code">
+                                <input type="text" maxlength="1" data-index="1">
+                                <input type="text" maxlength="1" data-index="2">
+                                <input type="text" maxlength="1" data-index="3">
+                                <input type="text" maxlength="1" data-index="4">
+                                <input type="text" maxlength="1" data-index="5">
+                                <input type="text" maxlength="1" data-index="6">
+                            </div>
+                            <input type="hidden" name="verification_code" id="verificationCode">
+                        </div>
+                        
+                        <div class="text-center mb-3">
+                            <small class="text-muted">
+                                Vous n'avez pas reçu le code ? 
+                                <a href="#" class="resend-link" id="resendCodeLink" onclick="resendVerificationCode()">
+                                    Renvoyer
+                                </a>
+                                <span id="countdown" class="d-none">(60s)</span>
+                            </small>
+                        </div>
+                        
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-check-circle me-2"></i>Vérifier le code
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="auth-form-section" id="forgotPasswordStep3">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-lock-open fa-3x text-success mb-3"></i>
+                        <p class="text-muted">Créez votre nouveau mot de passe</p>
+                    </div>
+                    
+                    <form id="resetPasswordForm">
+                        @csrf
+                        <input type="hidden" name="email" id="resetEmail">
+                        <input type="hidden" name="token" id="resetToken">
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nouveau mot de passe *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" name="password" id="newPassword" required>
+                                <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('newPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength mt-2">
+                                <div class="password-strength-bar" id="newPasswordStrengthBar"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Confirmer le mot de passe *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" name="password_confirmation" id="newPasswordConfirm" required>
+                                <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('newPasswordConfirm')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <small id="newPasswordMatch" class="d-none"></small>
+                        </div>
+                        
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-check me-2"></i>Réinitialiser le mot de passe
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Vérification d'Email (pour l'inscription) -->
+<div class="modal fade" id="emailVerificationModal" tabindex="-1" aria-labelledby="emailVerificationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content auth-modal">
+            <div class="modal-header">
+                <h5 class="modal-title" id="emailVerificationModalLabel">
+                    <i class="fas fa-envelope me-2"></i>Vérification de votre email
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <div class="mb-4">
+                    <i class="fas fa-mail-bulk fa-4x text-accent mb-3"></i>
+                    <h4 class="fw-bold mb-2">Vérifiez votre boîte mail</h4>
+                    <p class="text-muted">Nous avons envoyé un code de vérification à <span id="userEmail" class="fw-semibold"></span></p>
+                </div>
+                
+                <form id="emailVerificationForm">
+                    @csrf
+                    <input type="hidden" name="email" id="verificationEmail2">
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Code de vérification *</label>
+                        <div class="verification-code">
+                            <input type="text" maxlength="1" data-index="1" data-form="register">
+                            <input type="text" maxlength="1" data-index="2" data-form="register">
+                            <input type="text" maxlength="1" data-index="3" data-form="register">
+                            <input type="text" maxlength="1" data-index="4" data-form="register">
+                            <input type="text" maxlength="1" data-index="5" data-form="register">
+                            <input type="text" maxlength="1" data-index="6" data-form="register">
+                        </div>
+                        <input type="hidden" name="verification_code" id="verificationCode2">
+                    </div>
+                    
+                    <div class="text-center mb-4">
+                        <small class="text-muted d-block mb-2">
+                            Vous n'avez pas reçu le code ? 
+                            <a href="#" class="resend-link" id="resendCodeLink2" onclick="resendVerificationCode('register')">
+                                Renvoyer
+                            </a>
+                            <span id="countdown2" class="d-none">(60s)</span>
+                        </small>
+                        <small class="text-muted">
+                            Vérifiez également votre dossier de spam
+                        </small>
+                    </div>
+                    
+                    <div class="d-grid mb-3">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-check-circle me-2"></i>Vérifier et Activer le compte
+                        </button>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <small>Ce code expirera dans 15 minutes</small>
+                    </div>
+                </form>
+                
+                <div class="mt-4">
+                    <a href="#" class="text-accent" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">
+                        <i class="fas fa-arrow-left me-1"></i>Retour à la connexion
                     </a>
                 </div>
             </div>
         </div>
-    </nav>
+    </div>
+</div>
 
     <!-- Section Hero avec Carousel -->
     <section id="accueil" class="hero-section">
@@ -1613,6 +2263,68 @@
         </div>
     </section>
 
+        <!-- Section Pourquoi Nous Choisir -->
+    <section id="presentation" class="py-5 bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col text-center">
+                    <h2 class="section-title">Nos Produits</h2>
+                    <p class="lead text-muted">Nos différents produits et services disponibles sur notre plateforme</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3 text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h5>Mombongo</h5>
+                    <p class="text-muted">Notre équipe de formateurs qualifiés vous accompagne avec expertise et pédagogie</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h5>Norevia Academy</h5>
+                    <p class="text-muted">Apprentissage concret avec des projets réels et une approche adaptée à tous les niveaux</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h5>Taalima</h5>
+                    <p class="text-muted">Obtenez votre certificat reconnu à la fin de chaque formation pour valoriser vos compétences</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h5>iJob</h5>
+                    <p class="text-muted">Formations adaptées à votre emploi du temps avec des options en présentiel et en ligne</p>
+                </div>
+            </div>
+            
+            <!-- Statistiques -->
+            <div class="row mt-5 pt-5">
+                <div class="col-md-3 text-center">
+                    <div class="stat-number">150+</div>
+                    <p class="text-muted fw-semibold">Étudiants formés</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <div class="stat-number">95%</div>
+                    <p class="text-muted fw-semibold">Taux de satisfaction</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <div class="stat-number">2+</div>
+                    <p class="text-muted fw-semibold">Années d'expérience</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <div class="stat-number">50+</div>
+                    <p class="text-muted fw-semibold">Projets réalisés</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Section Contact -->
     <section id="contact" class="contact-section py-5">
         <div class="container">
@@ -1787,207 +2499,770 @@
     <!-- Bootstrap JS CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
-    <script>
-        // Smooth scroll pour les ancres
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
 
-        // Fonction pour soumettre l'inscription
-       // Fonction pour soumettre l'inscription
-function soumettreInscription() {
-    const formulaire = document.getElementById('registerForm');
-    const spinner = document.getElementById('spinner-register');
+// Variables globales
+let currentStep = 1;
+let verificationTimer = null;
+let resendCooldown = 60;
+
+// Fonction pour changer d'étape dans l'inscription
+function nextStep(step) {
+    console.log("nextStep appelée avec step:", step);
+    
+    if (step === 2) {
+        // Valider l'étape 1 avant de continuer
+        const email = document.querySelector('#registerForm input[name="email"]');
+        const password = document.querySelector('#registerForm input[name="password"]');
+        const confirmPassword = document.querySelector('#registerForm input[name="password_confirmation"]');
+        const acceptTerms = document.getElementById('acceptTerms');
+        
+        if (!email || !password || !confirmPassword) {
+            showAlert('registerAlert', 'Veuillez remplir tous les champs obligatoires.', 'error');
+            return;
+        }
+        
+        if (!email.value) {
+            showAlert('registerAlert', 'Veuillez entrer votre adresse email.', 'error');
+            return;
+        }
+        
+        if (!password.value) {
+            showAlert('registerAlert', 'Veuillez entrer votre mot de passe.', 'error');
+            return;
+        }
+        
+        if (password.value !== confirmPassword.value) {
+            showAlert('registerAlert', 'Les mots de passe ne correspondent pas.', 'error');
+            return;
+        }
+        
+        if (!acceptTerms || !acceptTerms.checked) {
+            showAlert('registerAlert', 'Veuillez accepter les conditions d\'utilisation.', 'error');
+            return;
+        }
+    }
+    
+    // Cacher toutes les étapes
+    document.querySelectorAll('.form-step').forEach(stepElement => {
+        stepElement.classList.remove('active');
+    });
+    
+    // Afficher l'étape demandée
+    const stepElement = document.getElementById(`step${step}`);
+    if (stepElement) {
+        stepElement.classList.add('active');
+        currentStep = step;
+    } else {
+        console.error(`Élément step${step} non trouvé`);
+    }
+}
+
+function prevStep(step) {
+    document.querySelectorAll('.form-step').forEach(stepElement => {
+        stepElement.classList.remove('active');
+    });
+    
+    const stepElement = document.getElementById(`step${step}`);
+    if (stepElement) {
+        stepElement.classList.add('active');
+        currentStep = step;
+    }
+}
+
+// Fonction pour afficher/masquer le mot de passe
+function togglePassword(inputId) {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    
+    const icon = input.parentElement.querySelector('i');
+    
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    }
+}
+
+// Initialisation au chargement
+document.addEventListener('DOMContentLoaded', function() {
+    console.log("DOM chargé - initialisation des événements");
+    
+    // Gestion des tabs d'authentification
+    const authTabs = document.querySelectorAll('#authTabs button');
+    authTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            // Réinitialiser les formulaires
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            
+            if (loginForm) loginForm.reset();
+            if (registerForm) {
+                registerForm.reset();
+                // Réinitialiser les étapes
+                document.querySelectorAll('.form-step').forEach(step => step.classList.remove('active'));
+                const step1 = document.getElementById('step1');
+                if (step1) step1.classList.add('active');
+                currentStep = 1;
+            }
+            
+            // Effacer les alertes
+            clearAlerts();
+        });
+    });
+    
+    // Gestion de la soumission du formulaire de connexion
+    const loginForm = document.getElementById('loginForm');
+    if (loginForm) {
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            handleLogin(e);
+        });
+    }
+    
+    // Gestion de la soumission du formulaire d'inscription
+    const registerForm = document.getElementById('registerForm');
+    if (registerForm) {
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            handleRegister(e);
+        });
+    }
+    
+    // Gestion du mot de passe oublié
+    const forgotPasswordForm = document.getElementById('forgotPasswordForm');
+    if (forgotPasswordForm) {
+        forgotPasswordForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            handleForgotPassword(e);
+        });
+    }
+    
+    // Vérification de la force du mot de passe en temps réel
+    const regPassword = document.getElementById('regPassword');
+    if (regPassword) {
+        regPassword.addEventListener('input', function() {
+            checkPasswordStrength(this.value);
+        });
+    }
+    
+    // Initialiser les inputs de code de vérification
+    initVerificationCodeInputs();
+});
+
+// Fonction pour basculer vers l'onglet login
+function switchToLogin() {
+    const loginTab = document.getElementById('login-tab');
+    if (loginTab) {
+        loginTab.click();
+    }
+}
+
+// Vérifier la disponibilité de l'email
+function checkEmailAvailability() {
+    const emailInput = document.querySelector('#registerForm input[name="email"]');
+    const email = emailInput.value;
+    const checkSpan = document.getElementById('emailCheck');
+    
+    if (!email || !email.includes('@')) {
+        showEmailCheck('Format d\'email invalide', 'error');
+        return;
+    }
+    
+    // Simuler la vérification (à remplacer par un appel API réel)
+    setTimeout(() => {
+        showEmailCheck('Email disponible', 'success');
+    }, 500);
+}
+
+function showEmailCheck(message, type) {
+    const checkSpan = document.getElementById('emailCheck');
+    if (!checkSpan) return;
+    
+    checkSpan.textContent = message;
+    checkSpan.className = type === 'success' ? 'text-success' : 'text-danger';
+    checkSpan.classList.remove('d-none');
+    
+    setTimeout(() => {
+        checkSpan.classList.add('d-none');
+    }, 3000);
+}
+
+// Vérifier la force du mot de passe
+function checkPasswordStrength(password) {
+    const strengthBar = document.getElementById('passwordStrengthBar');
+    if (!strengthBar) return;
+    
+    let strength = 0;
+    
+    if (password.length >= 8) strength++;
+    if (/[a-z]/.test(password)) strength++;
+    if (/[A-Z]/.test(password)) strength++;
+    if (/[0-9]/.test(password)) strength++;
+    if (/[^A-Za-z0-9]/.test(password)) strength++;
+    
+    const percentage = (strength / 5) * 100;
+    strengthBar.style.width = `${percentage}%`;
+    
+    if (strength <= 2) {
+        strengthBar.style.backgroundColor = '#dc3545';
+    } else if (strength <= 4) {
+        strengthBar.style.backgroundColor = '#ffc107';
+    } else {
+        strengthBar.style.backgroundColor = '#28a745';
+    }
+}
+
+// Initialiser les inputs de code de vérification
+function initVerificationCodeInputs() {
+    document.querySelectorAll('.verification-code input').forEach(input => {
+        input.addEventListener('input', function(e) {
+            const index = parseInt(this.getAttribute('data-index'));
+            const form = this.getAttribute('data-form') || 'forgot';
+            const codeId = form === 'register' ? 'verificationCode2' : 'verificationCode';
+            
+            // Déplacer le focus vers l'input suivant
+            if (this.value.length === 1 && index < 6) {
+                const nextInput = document.querySelector(`.verification-code input[data-index="${index + 1}"][data-form="${form}"]`);
+                if (nextInput) nextInput.focus();
+            }
+            
+            // Mettre à jour le code caché
+            updateVerificationCode(form);
+        });
+        
+        input.addEventListener('keydown', function(e) {
+            const index = parseInt(this.getAttribute('data-index'));
+            const form = this.getAttribute('data-form') || 'forgot';
+            
+            // Permettre de naviguer avec les flèches
+            if (e.key === 'ArrowLeft' && index > 1) {
+                e.preventDefault();
+                const prevInput = document.querySelector(`.verification-code input[data-index="${index - 1}"][data-form="${form}"]`);
+                if (prevInput) prevInput.focus();
+            }
+            
+            if (e.key === 'ArrowRight' && index < 6) {
+                e.preventDefault();
+                const nextInput = document.querySelector(`.verification-code input[data-index="${index + 1}"][data-form="${form}"]`);
+                if (nextInput) nextInput.focus();
+            }
+            
+            // Effacer et revenir en arrière
+            if (e.key === 'Backspace' && !this.value && index > 1) {
+                e.preventDefault();
+                const prevInput = document.querySelector(`.verification-code input[data-index="${index - 1}"][data-form="${form}"]`);
+                if (prevInput) {
+                    prevInput.value = '';
+                    prevInput.focus();
+                }
+            }
+        });
+    });
+}
+
+// Mettre à jour le code de vérification caché
+function updateVerificationCode(form = 'forgot') {
+    const codeId = form === 'register' ? 'verificationCode2' : 'verificationCode';
+    const codeInputs = document.querySelectorAll(`.verification-code input[data-form="${form}"]`);
+    let code = '';
+    
+    codeInputs.forEach(input => {
+        code += input.value;
+    });
+    
+    const codeInput = document.getElementById(codeId);
+    if (codeInput) {
+        codeInput.value = code;
+    }
+}
+
+// Afficher une alerte
+function showAlert(containerId, message, type = 'error') {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    
+    const alertClass = type === 'error' ? 'alert-error' : 
+                      type === 'success' ? 'alert-success' : 'alert-info';
+    
+    container.innerHTML = `
+        <div class="alert-auth ${alertClass}">
+            <i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'check-circle'} me-2"></i>
+            ${message}
+        </div>
+    `;
+    
+    // Auto-dismiss pour les succès
+    if (type === 'success') {
+        setTimeout(() => {
+            container.innerHTML = '';
+        }, 5000);
+    }
+}
+
+// Effacer toutes les alertes
+function clearAlerts() {
+    document.querySelectorAll('[id$="Alert"]').forEach(alert => {
+        if (alert) alert.innerHTML = '';
+    });
+}
+
+// ========== HANDLERS PRINCIPAUX ==========
+
+// Connexion
+async function handleLogin(e) {
+    const form = e.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    
+    if (!form.checkValidity()) {
+        showAlert('loginAlert', 'Veuillez remplir tous les champs.', 'error');
+        return;
+    }
+    
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData);
+    
+    // Afficher l'état de chargement
+    submitBtn.classList.add('btn-loading');
+    
+    try {
+        const response = await fetch('/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            // Stocker le token
+            localStorage.setItem('auth_token', result.token);
+            localStorage.setItem('user', JSON.stringify(result.user));
+            
+            // Rediriger
+            window.location.href = result.redirect || '/mon-compte';
+        } else {
+            showAlert('loginAlert', result.message || 'Email ou mot de passe incorrect.', 'error');
+            submitBtn.classList.remove('btn-loading');
+        }
+    } catch (error) {
+        console.error('Login error:', error);
+        showAlert('loginAlert', 'Erreur de connexion. Veuillez réessayer.', 'error');
+        submitBtn.classList.remove('btn-loading');
+    }
+}
+
+<!-- Bootstrap JS CDN -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// ========== CONFIGURATION ==========
+const API_URL = '/api'; // Remplacez par votre URL d'API
+let currentStep = 1;
+let verificationTimer = null;
+let resendCooldown = 60;
+
+// ========== FONCTIONS UTILITAIRES ==========
+
+// Smooth scroll pour les ancres
+function initSmoothScroll() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+}
+
+// Afficher/masquer le mot de passe
+function togglePassword(inputId) {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    
+    const icon = input.parentElement.querySelector('i');
+    
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    }
+}
+
+// Afficher une alerte
+function showAlert(containerId, message, type = 'error') {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    
+    const alertClass = type === 'error' ? 'alert-error' : 
+                      type === 'success' ? 'alert-success' : 'alert-info';
+    
+    container.innerHTML = `
+        <div class="alert-auth ${alertClass}">
+            <i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'check-circle'} me-2"></i>
+            ${message}
+        </div>
+    `;
+    
+    // Auto-dismiss pour les succès
+    if (type === 'success') {
+        setTimeout(() => {
+            container.innerHTML = '';
+        }, 5000);
+    }
+}
+
+// Effacer toutes les alertes
+function clearAlerts() {
+    document.querySelectorAll('[id$="Alert"]').forEach(alert => {
+        if (alert) alert.innerHTML = '';
+    });
+}
+
+// ========== GESTION DES ÉTAPES D'INSCRIPTION ==========
+
+function nextStep(step) {
+    console.log("nextStep appelée avec step:", step);
+    
+    if (step === 2) {
+        // Valider l'étape 1 avant de continuer
+        const email = document.querySelector('#registerForm input[name="email"]');
+        const password = document.querySelector('#registerForm input[name="password"]');
+        const confirmPassword = document.querySelector('#registerForm input[name="password_confirmation"]');
+        const acceptTerms = document.getElementById('acceptTerms');
+        
+        if (!email || !password || !confirmPassword) {
+            showAlert('registerAlert', 'Veuillez remplir tous les champs obligatoires.', 'error');
+            return;
+        }
+        
+        if (!email.value) {
+            showAlert('registerAlert', 'Veuillez entrer votre adresse email.', 'error');
+            return;
+        }
+        
+        if (!password.value) {
+            showAlert('registerAlert', 'Veuillez entrer votre mot de passe.', 'error');
+            return;
+        }
+        
+        if (password.value !== confirmPassword.value) {
+            showAlert('registerAlert', 'Les mots de passe ne correspondent pas.', 'error');
+            return;
+        }
+        
+        if (!acceptTerms || !acceptTerms.checked) {
+            showAlert('registerAlert', 'Veuillez accepter les conditions d\'utilisation.', 'error');
+            return;
+        }
+    }
+    
+    // Cacher toutes les étapes
+    document.querySelectorAll('.form-step').forEach(stepElement => {
+        stepElement.classList.remove('active');
+    });
+    
+    // Afficher l'étape demandée
+    const stepElement = document.getElementById(`step${step}`);
+    if (stepElement) {
+        stepElement.classList.add('active');
+        currentStep = step;
+    } else {
+        console.error(`Élément step${step} non trouvé`);
+    }
+}
+
+function prevStep(step) {
+    document.querySelectorAll('.form-step').forEach(stepElement => {
+        stepElement.classList.remove('active');
+    });
+    
+    const stepElement = document.getElementById(`step${step}`);
+    if (stepElement) {
+        stepElement.classList.add('active');
+        currentStep = step;
+    }
+}
+
+// ========== VÉRIFICATION MOT DE PASSE ==========
+
+function checkPasswordStrength(password) {
+    const strengthBar = document.getElementById('passwordStrengthBar');
+    if (!strengthBar) return;
+    
+    let strength = 0;
+    
+    if (password.length >= 8) strength++;
+    if (/[a-z]/.test(password)) strength++;
+    if (/[A-Z]/.test(password)) strength++;
+    if (/[0-9]/.test(password)) strength++;
+    if (/[^A-Za-z0-9]/.test(password)) strength++;
+    
+    const percentage = (strength / 5) * 100;
+    strengthBar.style.width = `${percentage}%`;
+    
+    if (strength <= 2) {
+        strengthBar.style.backgroundColor = '#dc3545';
+    } else if (strength <= 4) {
+        strengthBar.style.backgroundColor = '#ffc107';
+    } else {
+        strengthBar.style.backgroundColor = '#28a745';
+    }
+}
+
+// ========== GESTION DE LA CONNEXION ==========
+
+async function handleLogin(e) {
+    e.preventDefault();
+    const form = e.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    
+    if (!form.checkValidity()) {
+        showAlert('loginAlert', 'Veuillez remplir tous les champs.', 'error');
+        return;
+    }
+    
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData);
+    
+    // Afficher l'état de chargement
+    submitBtn.classList.add('btn-loading');
+    
+    try {
+        const response = await fetch('/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            showAlert('loginAlert', 'Connexion réussie ! Redirection en cours...', 'success');
+            
+            // Stocker le token
+            if (result.token) {
+                localStorage.setItem('auth_token', result.token);
+            }
+            if (result.user) {
+                localStorage.setItem('user', JSON.stringify(result.user));
+            }
+            
+            // Rediriger après 2 secondes
+            setTimeout(() => {
+                window.location.href = result.redirect || '/mon-compte';
+            }, 2000);
+        } else {
+            showAlert('loginAlert', result.message || 'Email ou mot de passe incorrect.', 'error');
+            submitBtn.classList.remove('btn-loading');
+        }
+    } catch (error) {
+        console.error('Login error:', error);
+        showAlert('loginAlert', 'Erreur de connexion. Veuillez réessayer.', 'error');
+        submitBtn.classList.remove('btn-loading');
+    }
+}
+
+// ========== GESTION DE L'INSCRIPTION ==========
+
+async function handleRegister(e) {
+    e.preventDefault();
+    const form = e.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    
+    // Valider le mot de passe
+    const password = document.querySelector('#registerForm input[name="password"]').value;
+    const confirmPassword = document.querySelector('#registerForm input[name="password_confirmation"]').value;
+    
+    if (password !== confirmPassword) {
+        showAlert('registerAlert', 'Les mots de passe ne correspondent pas.', 'error');
+        return;
+    }
+    
+    submitBtn.classList.add('btn-loading');
+    
+    try {
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData);
+        
+        // Convertir les intérêts multiples en tableau
+        if (data.interet) {
+            data.interet = Array.isArray(data.interet) ? data.interet : [data.interet];
+        }
+        
+        const response = await fetch('/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            showAlert('registerAlert', 'Inscription réussie ! Vérification email en cours...', 'success');
+            
+            // Fermer le modal d'inscription
+            const registerModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+            if (registerModal) registerModal.hide();
+            
+            // Afficher le modal de vérification email
+            const userEmailSpan = document.getElementById('userEmail');
+            const verificationEmailInput = document.getElementById('verificationEmail2');
+            
+            if (userEmailSpan) userEmailSpan.textContent = data.email;
+            if (verificationEmailInput) verificationEmailInput.value = data.email;
+            
+            const verificationModal = new bootstrap.Modal(document.getElementById('emailVerificationModal'));
+            verificationModal.show();
+            
+        } else {
+            showAlert('registerAlert', result.message || 'Erreur lors de l\'inscription.', 'error');
+            submitBtn.classList.remove('btn-loading');
+        }
+    } catch (error) {
+        console.error('Register error:', error);
+        showAlert('registerAlert', 'Erreur lors de l\'inscription. Veuillez réessayer.', 'error');
+        submitBtn.classList.remove('btn-loading');
+    }
+}
+
+// ========== INITIALISATION ==========
+
+document.addEventListener('DOMContentLoaded', function() {
+    console.log("DOM chargé - initialisation");
+    
+    // 1. Smooth scroll
+    initSmoothScroll();
+    
+    // 2. Gestion des tabs d'authentification
+    const authTabs = document.querySelectorAll('#authTabs button');
+    authTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            clearAlerts();
+            const registerForm = document.getElementById('registerForm');
+            if (registerForm) {
+                registerForm.reset();
+                document.querySelectorAll('.form-step').forEach(step => step.classList.remove('active'));
+                const step1 = document.getElementById('step1');
+                if (step1) step1.classList.add('active');
+                currentStep = 1;
+            }
+        });
+    });
+    
+    // 3. Formulaire de connexion
+    const loginForm = document.getElementById('loginForm');
+    if (loginForm) {
+        loginForm.addEventListener('submit', handleLogin);
+    }
+    
+    // 4. Formulaire d'inscription
+    const registerForm = document.getElementById('registerForm');
+    if (registerForm) {
+        registerForm.addEventListener('submit', handleRegister);
+        
+        // Vérification force mot de passe
+        const regPassword = document.getElementById('regPassword');
+        if (regPassword) {
+            regPassword.addEventListener('input', function() {
+                checkPasswordStrength(this.value);
+            });
+        }
+    }
+    
+    // 5. Configuration du carrousel
+    const heroCarousel = document.getElementById('heroCarousel');
+    if (heroCarousel) {
+        const carousel = new bootstrap.Carousel(heroCarousel, {
+            interval: 5000,
+            pause: 'hover',
+            wrap: true,
+            touch: true
+        });
+    }
+    
+    // 6. Réinitialiser les modals quand ils s'ouvrent
+    const loginModal = document.getElementById('loginModal');
+    if (loginModal) {
+        loginModal.addEventListener('show.bs.modal', function() {
+            clearAlerts();
+        });
+    }
+    
+    const forgotPasswordModal = document.getElementById('forgotPasswordModal');
+    if (forgotPasswordModal) {
+        forgotPasswordModal.addEventListener('show.bs.modal', function() {
+            clearAlerts();
+        });
+    }
+});
+
+// ========== FONCTIONS POUR LES SERVICES ==========
+
+function soumettreFormulaire(type) {
+    const formulaire = document.getElementById(`form${type.charAt(0).toUpperCase() + type.slice(1)}`);
+    const spinner = document.getElementById(`spinner-${type}`);
     const submitBtn = event.target;
     
-    // Validation côté client
-    const password = formulaire.querySelector('input[name="password"]').value;
-    const passwordConfirmation = formulaire.querySelector('input[name="password_confirmation"]').value;
-    
-    if (password !== passwordConfirmation) {
-        alert('Les mots de passe ne correspondent pas.');
+    if (!formulaire) {
+        alert('Formulaire non trouvé');
         return;
     }
     
     if (formulaire.checkValidity()) {
         // Afficher le spinner et désactiver le bouton
-        spinner.style.display = 'inline-block';
+        if (spinner) spinner.style.display = 'inline-block';
         submitBtn.disabled = true;
         
         // Récupérer les données du formulaire
         const formData = new FormData(formulaire);
         
-        // Convertir les cases à cocher en tableau
-        const interets = [];
-        formulaire.querySelectorAll('input[name="interets[]"]:checked').forEach(checkbox => {
-            interets.push(checkbox.value);
-        });
-        formData.set('interets', JSON.stringify(interets));
-        
-        // Envoyer les données au serveur
-        fetch('/register', {
-            method: 'POST',
-            body: formData,
-            headers: {
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-                'Accept': 'application/json'
-            }
-        })
-        .then(response => response.json())
-        .then(data => {
+        // Simuler l'envoi (à remplacer par un appel API réel)
+        setTimeout(() => {
             // Cacher le spinner et réactiver le bouton
-            spinner.style.display = 'none';
+            if (spinner) spinner.style.display = 'none';
             submitBtn.disabled = false;
             
-            if (data.success) {
-                alert(data.message);
-                
-                // Fermer le modal
-                const modal = bootstrap.Modal.getInstance(document.getElementById('registerModal'));
-                modal.hide();
-                
-                // Réinitialiser le formulaire
-                formulaire.reset();
-                
-                // Rediriger vers la page de profil ou dashboard
-                setTimeout(() => {
-                    window.location.href = '/mon-compte';
-                }, 2000);
-                
-            } else {
-                let errorMessage = 'Erreur lors de la création du compte';
-                if (data.errors) {
-                    errorMessage += ': ' + Object.values(data.errors).flat().join(', ');
-                } else if (data.message) {
-                    errorMessage = data.message;
-                }
-                alert(errorMessage);
-            }
-        })
-        .catch(error => {
-            // Cacher le spinner et réactiver le bouton
-            spinner.style.display = 'none';
-            submitBtn.disabled = false;
+            alert('Votre demande a été envoyée avec succès !');
             
-            console.error('Error:', error);
-            alert('Une erreur est survenue lors de la création de votre compte.');
-        });
+            // Fermer le modal
+            const modalElement = document.getElementById(`modal${type.charAt(0).toUpperCase() + type.slice(1)}`);
+            if (modalElement) {
+                const modal = bootstrap.Modal.getInstance(modalElement);
+                if (modal) modal.hide();
+            }
+            
+            // Réinitialiser le formulaire
+            formulaire.reset();
+        }, 1500);
     } else {
-        alert('Veuillez remplir tous les champs obligatoires (*) et accepter les conditions.');
+        alert('Veuillez remplir tous les champs obligatoires (*)');
     }
 }
-
-// Validation en temps réel de l'email
-document.addEventListener('DOMContentLoaded', function() {
-    const emailInput = document.querySelector('input[name="email"]');
-    if (emailInput) {
-        emailInput.addEventListener('blur', function() {
-            const email = this.value;
-            if (email && email.includes('@')) {
-                fetch('/check-email', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                    },
-                    body: JSON.stringify({ email: email })
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (!data.valid) {
-                        this.setCustomValidity(data.message);
-                        this.reportValidity();
-                    } else {
-                        this.setCustomValidity('');
-                    }
-                });
-            }
-        });
-    }
-});
-
-        // Fonction pour soumettre les formulaires de service avec AJAX
-        function soumettreFormulaire(type) {
-            const formulaire = document.getElementById(`form${type.charAt(0).toUpperCase() + type.slice(1)}`);
-            const spinner = document.getElementById(`spinner-${type}`);
-            const submitBtn = event.target;
-            
-            if (formulaire.checkValidity()) {
-                // Afficher le spinner et désactiver le bouton
-                spinner.style.display = 'inline-block';
-                submitBtn.disabled = true;
-                
-                // Récupérer les données du formulaire
-                const formData = new FormData(formulaire);
-                
-                // Envoyer les données au serveur
-                fetch('/service-request', {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-                        'Accept': 'application/json'
-                    }
-                })
-                .then(response => response.json())
-                .then(data => {
-                    // Cacher le spinner et réactiver le bouton
-                    spinner.style.display = 'none';
-                    submitBtn.disabled = false;
-                    
-                    if (data.success) {
-                        alert(data.message);
-                        
-                        // Fermer le modal
-                        const modal = bootstrap.Modal.getInstance(document.getElementById(`modal${type.charAt(0).toUpperCase() + type.slice(1)}`));
-                        modal.hide();
-                        
-                        // Réinitialiser le formulaire
-                        formulaire.reset();
-                    } else {
-                        alert('Erreur: ' + (data.message || 'Une erreur est survenue'));
-                    }
-                })
-                .catch(error => {
-                    // Cacher le spinner et réactiver le bouton
-                    spinner.style.display = 'none';
-                    submitBtn.disabled = false;
-                    
-                    console.error('Error:', error);
-                    alert('Une erreur est survenue lors de l\'envoi de votre demande.');
-                });
-            } else {
-                alert('Veuillez remplir tous les champs obligatoires (*)');
-            }
-        }
-
-        // Configuration du carrousel
-        document.addEventListener('DOMContentLoaded', function() {
-            const carousel = new bootstrap.Carousel('#heroCarousel', {
-                interval: 5000,
-                pause: 'hover',
-                wrap: true,
-                touch: true
-            });
-            
-            carousel._element.addEventListener('slide.bs.carousel', function(e) {
-                const nextSlide = e.relatedTarget;
-                const items = nextSlide.querySelectorAll('h1, p, .btn');
-                
-                items.forEach((item, index) => {
-                    item.style.animationDelay = `${index * 0.2}s`;
-                });
-            });
-        });
-    </script>
+</script>
 </body>
 </html>
