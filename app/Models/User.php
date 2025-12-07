@@ -75,11 +75,11 @@ class User extends Authenticatable
         return '';
     }
 
+   /**
+     * Accesseur pour le nom complet
+     */
     public function getNomCompletAttribute()
     {
-        if ($this->nom && $this->prenom) {
-            return $this->prenom . ' ' . $this->nom;
-        }
-        return $this->name ?? '';
+        return trim($this->prenom . ' ' . $this->nom);
     }
 }

@@ -24,6 +24,8 @@
             --bg-card: #2a2a2a;
             --border-color: #444;
         }
+
+        
         
         body {
             background-color: var(--bg-dark);
@@ -780,41 +782,420 @@
         .contact-section {
             background: linear-gradient(135deg, var(--bg-card) 0%, var(--primary-color) 100%);
         }
+        /* ========== SIDEBAR MENU POUR UTILISATEUR CONNECTÉ ========== */
+#sidebarMenu {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    width: 280px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, #000 100%);
+    border-right: 1px solid var(--border-color);
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+}
+
+#sidebarMenu.active {
+    transform: translateX(0);
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(26, 26, 26, 0.9);
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.user-avatar-sidebar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--secondary-color), #600000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.user-info-sidebar h6 {
+    margin: 0;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.user-info-sidebar small {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.sidebar-nav {
+    padding: 20px 0;
+}
+
+.sidebar-nav .nav-item {
+    margin: 0;
+}
+
+.sidebar-nav .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.sidebar-nav .nav-link:hover,
+.sidebar-nav .nav-link.active {
+    background: rgba(139, 0, 0, 0.1);
+    color: var(--text-light);
+    border-left-color: var(--secondary-color);
+}
+
+.sidebar-nav .nav-link i {
+    width: 24px;
+    margin-right: 12px;
+    text-align: center;
+}
+
+.sidebar-nav .nav-link.active {
+    background: rgba(139, 0, 0, 0.15);
+    color: var(--accent-color);
+}
+
+.sidebar-badge {
+    margin-left: auto;
+    background: var(--secondary-color);
+    color: white;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: var(--primary-color);
+}
+
+.sidebar-toggle-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1001;
+    background: var(--secondary-color);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 8px;
+    color: white;
+    font-size: 1.2rem;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Overlay pour mobile */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: none;
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+/* Ajustement du contenu principal quand sidebar ouverte */
+body.sidebar-open {
+    overflow: hidden;
+}
+
+body.sidebar-open .main-content {
+    transform: translateX(280px);
+}
+
+/* Pour desktop, sidebar visible par défaut */
+@media (min-width: 992px) {
+    #sidebarMenu {
+        transform: translateX(0);
+    }
+    
+    .sidebar-toggle-btn {
+        display: none;
+    }
+    
+    body {
+        padding-left: 280px;
+    }
+    
+    .navbar {
+        padding-left: 280px;
+    }
+}
+
+/* Pour mobile */
+@media (max-width: 991px) {
+    .sidebar-toggle-btn {
+        display: flex;
+    }
+    
+    body {
+        padding-left: 0;
+    }
+    
+    .navbar {
+        padding-left: 0;
+    }
+}
+
+/* Custom scrollbar pour sidebar */
+#sidebarMenu::-webkit-scrollbar {
+    width: 6px;
+}
+
+#sidebarMenu::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+#sidebarMenu::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
     </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="/">
-                <img src="/images/logo_norevia.png" alt="NOREVIA" class="me-2" style="height: 55px;">NOREVIA
+
+<!-- Sidebar Menu pour utilisateur connecté -->
+<div id="sidebarMenu" class="d-none">
+    <div class="sidebar-header">
+        <a href="/" class="d-flex align-items-center text-decoration-none">
+            <img src="/images/logo_norevia.png" alt="NOREVIA" style="height: 40px;" class="me-2">
+            <span class="fw-bold text-light">NOREVIA</span>
+        </a>
+    </div>
+    
+    <div class="sidebar-user">
+        <div class="user-avatar-sidebar" id="sidebarUserAvatar">
+            <i class="fas fa-user"></i>
+        </div>
+        <div class="user-info-sidebar">
+            <h6 id="sidebarUserName">Ramz Bula</h6>
+            <small id="sidebarUserEmail">0902bulanabi@gmail.com</small>
+        </div>
+    </div>
+    
+    <nav class="sidebar-nav">
+        <div class="nav-item">
+            <a href="/dashboard" class="nav-link active">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Tableau de bord</span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active fw-semibold" href="#accueil">Accueil</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link fw-semibold" href="#services">Nos services</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link fw-semibold" href="#formations">Formations</a>
-                    </li>
-                </ul>
-                <div class="nav-buttons">
-    <a class="btn btn-primary" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">
-        <i class="fas fa-sign-in-alt me-2"></i>Se Connecter
-    </a>
-    <a class="btn btn-success" href="#contact">
-        <i class="fas fa-comments me-2"></i>Nous contacter
-    </a>
-</div>
-            </div>
+        </div>
+        
+        <div class="nav-item">
+            <a href="/mes-cours" class="nav-link">
+                <i class="fas fa-book"></i>
+                <span>Mes cours</span>
+                <span class="sidebar-badge" id="sidebarCourseCount">3</span>
+            </a>
+        </div>
+        
+        <div class="nav-item">
+            <a href="/mes-formations" class="nav-link">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Mes formations</span>
+                <span class="sidebar-badge" id="sidebarFormationCount">2</span>
+            </a>
+        </div>
+        
+        <div class="nav-item">
+            <a href="/mes-certificats" class="nav-link">
+                <i class="fas fa-certificate"></i>
+                <span>Mes certificats</span>
+            </a>
+        </div>
+        
+        <div class="nav-item">
+            <a href="/mes-commandes" class="nav-link">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Mes commandes</span>
+                <span class="sidebar-badge" id="sidebarOrderCount">1</span>
+            </a>
+        </div>
+        
+        <div class="nav-item">
+            <a href="/mes-projets" class="nav-link">
+                <i class="fas fa-project-diagram"></i>
+                <span>Mes projets</span>
+            </a>
+        </div>
+        
+        <div class="nav-item">
+            <a href="/activites" class="nav-link">
+                <i class="fas fa-history"></i>
+                <span>Activités récentes</span>
+            </a>
+        </div>
+        
+        <div class="nav-item">
+            <a href="/parametres" class="nav-link">
+                <i class="fas fa-cog"></i>
+                <span>Paramètres</span>
+            </a>
+        </div>
+        
+        <div class="nav-item">
+            <a href="/support" class="nav-link">
+                <i class="fas fa-headset"></i>
+                <span>Support</span>
+            </a>
         </div>
     </nav>
+    
+    <div class="sidebar-footer">
+        <button class="btn btn-danger w-100" onclick="logout()">
+            <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+        </button>
+    </div>
+</div>
+
+<!-- Bouton pour ouvrir/fermer le sidebar (mobile) -->
+<button class="sidebar-toggle-btn" id="sidebarToggle">
+    <i class="fas fa-bars"></i>
+</button>
+
+<!-- Overlay pour mobile -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">
+            <img src="/images/logo_norevia.png" alt="NOREVIA" class="me-2" style="height: 55px;">NOREVIA
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link active fw-semibold" href="#accueil">Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold" href="#services">Nos services</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold" href="#formations">Formations</a>
+                </li>
+                <!-- Menu supplémentaire pour utilisateur connecté -->
+                <div id="userMenu" class="d-none">
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="/dashboard">
+                            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                        </a>
+                    </li>
+                </div>
+            </ul>
+            <div class="nav-buttons">
+                <!-- Afficher ces boutons si NON connecté -->
+                <div id="guestButtons">
+                    <a class="btn btn-primary" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">
+                        <i class="fas fa-sign-in-alt me-2"></i>Se Connecter
+                    </a>
+                    <a class="btn btn-success" href="#contact">
+                        <i class="fas fa-comments me-2"></i>Nous contacter
+                    </a>
+                </div>
+                
+                <!-- Afficher ce menu si connecté -->
+                <div id="userButtons" class="d-none">
+                    <div class="dropdown">
+                        <button class="btn btn-primary dropdown-toggle d-flex align-items-center" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="me-2">
+                                <i class="fas fa-user-circle fa-lg"></i>
+                            </div>
+                            <div class="text-start">
+                                <span id="userName" class="fw-semibold"></span>
+                                <small id="userStatus" class="d-block text-light opacity-75">En ligne</small>
+                            </div>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li>
+                                <a class="dropdown-item" href="/dashboard">
+                                    <i class="fas fa-tachometer-alt me-2"></i>Tableau de bord
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="/mes-cours">
+                                    <i class="fas fa-book me-2"></i>Mes cours
+                                    <span class="badge bg-primary rounded-pill float-end" id="courseCount">0</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="/mes-formations">
+                                    <i class="fas fa-graduation-cap me-2"></i>Mes formations
+                                    <span class="badge bg-success rounded-pill float-end" id="formationCount">0</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="/mes-certificats">
+                                    <i class="fas fa-certificate me-2"></i>Mes certificats
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="/mes-commandes">
+                                    <i class="fas fa-shopping-cart me-2"></i>Mes commandes
+                                    <span class="badge bg-warning rounded-pill float-end" id="orderCount">0</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="/activites">
+                                    <i class="fas fa-history me-2"></i>Mes activités
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="/mon-profil">
+                                    <i class="fas fa-user-cog me-2"></i>Mon profil
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="/parametres">
+                                    <i class="fas fa-cog me-2"></i>Paramètres
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="#" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
 
     <!-- Modal Principal d'Authentification -->
 <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
@@ -1192,74 +1573,7 @@
     </div>
 </div>
 
-<!-- Modal de Vérification d'Email (pour l'inscription) -->
-<div class="modal fade" id="emailVerificationModal" tabindex="-1" aria-labelledby="emailVerificationModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content auth-modal">
-            <div class="modal-header">
-                <h5 class="modal-title" id="emailVerificationModalLabel">
-                    <i class="fas fa-envelope me-2"></i>Vérification de votre email
-                </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body text-center">
-                <div class="mb-4">
-                    <i class="fas fa-mail-bulk fa-4x text-accent mb-3"></i>
-                    <h4 class="fw-bold mb-2">Vérifiez votre boîte mail</h4>
-                    <p class="text-muted">Nous avons envoyé un code de vérification à <span id="userEmail" class="fw-semibold"></span></p>
-                </div>
-                
-                <form id="emailVerificationForm">
-                    @csrf
-                    <input type="hidden" name="email" id="verificationEmail2">
-                    
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">Code de vérification *</label>
-                        <div class="verification-code">
-                            <input type="text" maxlength="1" data-index="1" data-form="register">
-                            <input type="text" maxlength="1" data-index="2" data-form="register">
-                            <input type="text" maxlength="1" data-index="3" data-form="register">
-                            <input type="text" maxlength="1" data-index="4" data-form="register">
-                            <input type="text" maxlength="1" data-index="5" data-form="register">
-                            <input type="text" maxlength="1" data-index="6" data-form="register">
-                        </div>
-                        <input type="hidden" name="verification_code" id="verificationCode2">
-                    </div>
-                    
-                    <div class="text-center mb-4">
-                        <small class="text-muted d-block mb-2">
-                            Vous n'avez pas reçu le code ? 
-                            <a href="#" class="resend-link" id="resendCodeLink2" onclick="resendVerificationCode('register')">
-                                Renvoyer
-                            </a>
-                            <span id="countdown2" class="d-none">(60s)</span>
-                        </small>
-                        <small class="text-muted">
-                            Vérifiez également votre dossier de spam
-                        </small>
-                    </div>
-                    
-                    <div class="d-grid mb-3">
-                        <button type="submit" class="btn btn-primary btn-lg">
-                            <i class="fas fa-check-circle me-2"></i>Vérifier et Activer le compte
-                        </button>
-                    </div>
-                    
-                    <div class="alert alert-info">
-                        <i class="fas fa-info-circle me-2"></i>
-                        <small>Ce code expirera dans 15 minutes</small>
-                    </div>
-                </form>
-                
-                <div class="mt-4">
-                    <a href="#" class="text-accent" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">
-                        <i class="fas fa-arrow-left me-1"></i>Retour à la connexion
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+
 
     <!-- Section Hero avec Carousel -->
     <section id="accueil" class="hero-section">
@@ -2814,6 +3128,7 @@ function clearAlerts() {
 
 // Connexion
 async function handleLogin(e) {
+    e.preventDefault();
     const form = e.target;
     const submitBtn = form.querySelector('button[type="submit"]');
     
@@ -2829,11 +3144,11 @@ async function handleLogin(e) {
     submitBtn.classList.add('btn-loading');
     
     try {
-        const response = await fetch('/login', {
+        const response = await fetch('/auth/login', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
                 'Accept': 'application/json'
             },
             body: JSON.stringify(data)
@@ -2842,12 +3157,614 @@ async function handleLogin(e) {
         const result = await response.json();
         
         if (result.success) {
-            // Stocker le token
-            localStorage.setItem('auth_token', result.token);
-            localStorage.setItem('user', JSON.stringify(result.user));
+            showAlert('loginAlert', 'Connexion réussie !', 'success');
             
-            // Rediriger
-            window.location.href = result.redirect || '/mon-compte';
+            // Stocker le token et les infos utilisateur
+            if (result.token) {
+                localStorage.setItem('auth_token', result.token);
+            }
+            if (result.user) {
+                localStorage.setItem('user', JSON.stringify(result.user));
+            }
+            
+            // Mettre à jour l'interface
+            updateUIForLoggedInUser(result.user);
+            
+            // Fermer le modal après 1.5 secondes
+            setTimeout(() => {
+                const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                if (loginModal) loginModal.hide();
+                
+                // Rediriger vers le dashboard si spécifié
+                if (result.redirect) {
+                    window.location.href = result.redirect;
+                }
+            }, 1500);
+        } else {
+            // Message d'erreur spécifique pour vérification d'email
+            if (result.message && result.message.includes('email') && result.message.includes('vérifier')) {
+                showAlert('loginAlert', 'Veuillez vérifier votre email. <a href="#" onclick="resendVerificationEmail()" class="text-accent">Renvoyer l\'email de vérification</a>', 'error');
+            } else {
+                showAlert('loginAlert', result.message || 'Email ou mot de passe incorrect.', 'error');
+            }
+            submitBtn.classList.remove('btn-loading');
+        }
+    } catch (error) {
+        console.error('Login error:', error);
+        showAlert('loginAlert', 'Erreur de connexion. Veuillez réessayer.', 'error');
+        submitBtn.classList.remove('btn-loading');
+    }
+}
+
+// Fonction pour renvoyer l'email de vérification
+async function resendVerificationEmail() {
+    const email = document.querySelector('#loginForm input[name="email"]').value;
+    
+    if (!email) {
+        showAlert('loginAlert', 'Veuillez entrer votre email.', 'error');
+        return;
+    }
+    
+    try {
+        const response = await fetch('/auth/email/resend', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+            },
+            body: JSON.stringify({ email: email })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            showAlert('loginAlert', 'Email de vérification envoyé ! Vérifiez votre boîte mail.', 'success');
+        } else {
+            showAlert('loginAlert', result.message || 'Erreur lors de l\'envoi.', 'error');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        showAlert('loginAlert', 'Erreur réseau.', 'error');
+    }
+}
+    <!-- Bootstrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // ========== CONFIGURATION ==========
+        const API_URL = '/auth'; // URL de votre API
+        let currentStep = 1;
+        let verificationTimer = null;
+        let resendCooldown = 60;
+
+        // ========== FONCTIONS UTILITAIRES ==========
+
+        // Smooth scroll pour les ancres
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Afficher/masquer le mot de passe
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            
+            const icon = input.parentElement.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Afficher une alerte
+        function showAlert(containerId, message, type = 'error') {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            const alertClass = type === 'error' ? 'alert-error' : 
+                            type === 'success' ? 'alert-success' : 'alert-info';
+            
+            container.innerHTML = `
+                <div class="alert-auth ${alertClass}">
+                    <i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'check-circle'} me-2"></i>
+                    ${message}
+                </div>
+            `;
+            
+            // Auto-dismiss pour les succès
+            if (type === 'success') {
+                setTimeout(() => {
+                    container.innerHTML = '';
+                }, 5000);
+            }
+        }
+
+        // Effacer toutes les alertes
+        function clearAlerts() {
+            document.querySelectorAll('[id$="Alert"]').forEach(alert => {
+                if (alert) alert.innerHTML = '';
+            });
+        }
+
+        // ========== GESTION DES ÉTAPES D'INSCRIPTION ==========
+
+        function nextStep(step) {
+            console.log("nextStep appelée avec step:", step);
+            
+            if (step === 2) {
+                // Valider l'étape 1 avant de continuer
+                const email = document.querySelector('#registerForm input[name="email"]');
+                const password = document.querySelector('#registerForm input[name="password"]');
+                const confirmPassword = document.querySelector('#registerForm input[name="password_confirmation"]');
+                const acceptTerms = document.getElementById('acceptTerms');
+                
+                if (!email || !password || !confirmPassword) {
+                    showAlert('registerAlert', 'Veuillez remplir tous les champs obligatoires.', 'error');
+                    return;
+                }
+                
+                if (!email.value) {
+                    showAlert('registerAlert', 'Veuillez entrer votre adresse email.', 'error');
+                    return;
+                }
+                
+                if (!password.value) {
+                    showAlert('registerAlert', 'Veuillez entrer votre mot de passe.', 'error');
+                    return;
+                }
+                
+                if (password.value !== confirmPassword.value) {
+                    showAlert('registerAlert', 'Les mots de passe ne correspondent pas.', 'error');
+                    return;
+                }
+                
+                if (!acceptTerms || !acceptTerms.checked) {
+                    showAlert('registerAlert', 'Veuillez accepter les conditions d\'utilisation.', 'error');
+                    return;
+                }
+            }
+            
+            // Cacher toutes les étapes
+            document.querySelectorAll('.form-step').forEach(stepElement => {
+                stepElement.classList.remove('active');
+            });
+            
+            // Afficher l'étape demandée
+            const stepElement = document.getElementById(`step${step}`);
+            if (stepElement) {
+                stepElement.classList.add('active');
+                currentStep = step;
+            } else {
+                console.error(`Élément step${step} non trouvé`);
+            }
+        }
+
+        function prevStep(step) {
+            document.querySelectorAll('.form-step').forEach(stepElement => {
+                stepElement.classList.remove('active');
+            });
+            
+            const stepElement = document.getElementById(`step${step}`);
+            if (stepElement) {
+                stepElement.classList.add('active');
+                currentStep = step;
+            }
+        }
+
+        // ========== GESTION DE L'INSCRIPTION ==========
+
+async function handleRegister(e) {
+    e.preventDefault();
+    console.log('handleRegister appelé');
+    
+    const form = e.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    
+    // Récupérer les données
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData);
+    
+    // Ajouter la confirmation du mot de passe si manquante
+    if (!data.password_confirmation) {
+        data.password_confirmation = data.password;
+    }
+    
+    // Convertir accept_terms
+    const acceptTerms = document.getElementById('acceptTerms');
+    if (acceptTerms) {
+        data.accept_terms = acceptTerms.checked ? '1' : '0';
+    }
+    
+    console.log('Données à envoyer:', data);
+    
+    submitBtn.classList.add('btn-loading');
+    
+    try {
+        const response = await fetch('/auth/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+        
+        const text = await response.text();
+        console.log('Réponse brute:', text.substring(0, 500));
+        
+        try {
+            const result = JSON.parse(text);
+            console.log('JSON parsé:', result);
+            
+            if (result.success) {
+                showAlert('registerAlert', 'Inscription réussie ! Connexion en cours...', 'success');
+                
+                // Stocker directement le token et les infos utilisateur
+                if (result.token) {
+                    localStorage.setItem('auth_token', result.token);
+                }
+                if (result.user) {
+                    localStorage.setItem('user', JSON.stringify(result.user));
+                }
+                
+                // Mettre à jour l'interface immédiatement
+                updateUIForLoggedInUser(result.user);
+                
+                // Fermer le modal après 1.5 secondes
+                setTimeout(() => {
+                    const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                    if (loginModal) loginModal.hide();
+                    
+                    // Optionnel : rediriger vers le dashboard
+                    if (result.redirect) {
+                        window.location.href = result.redirect;
+                    }
+                }, 1500);
+                
+            } else {
+                // Afficher les erreurs de validation
+                if (result.errors) {
+                    let errorMessages = '';
+                    for (const field in result.errors) {
+                        errorMessages += result.errors[field].join('<br>') + '<br>';
+                    }
+                    showAlert('registerAlert', errorMessages, 'error');
+                } else {
+                    showAlert('registerAlert', result.message || 'Erreur lors de l\'inscription.', 'error');
+                }
+            }
+        } catch (jsonError) {
+            console.error('Erreur parsing JSON:', jsonError);
+            
+            if (text.includes('<!DOCTYPE html>')) {
+                showAlert('registerAlert', 'Erreur serveur. Veuillez réessayer.', 'error');
+            } else {
+                showAlert('registerAlert', 'Erreur: ' + text.substring(0, 100), 'error');
+            }
+        }
+        
+    } catch (error) {
+        console.error('Erreur fetch:', error);
+        showAlert('registerAlert', 'Erreur réseau: ' + error.message, 'error');
+    } finally {
+        submitBtn.classList.remove('btn-loading');
+    }
+}
+
+// ========== GESTION DE L'ÉTAT DE CONNEXION ==========
+
+// Vérifier si l'utilisateur est connecté au chargement
+// Vérifier si l'utilisateur est connecté au chargement
+function checkAuthStatus() {
+    const token = localStorage.getItem('auth_token');
+    const user = localStorage.getItem('user');
+    
+    if (token && user) {
+        const userData = JSON.parse(user);
+        updateUIForLoggedInUser(userData);
+        
+        // Afficher le bouton toggle
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        if (sidebarToggle) {
+            sidebarToggle.classList.remove('d-none');
+        }
+        
+        return true;
+    } else {
+        // Cacher le bouton toggle si non connecté
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        if (sidebarToggle) {
+            sidebarToggle.classList.add('d-none');
+        }
+        
+        // Cacher le sidebar
+        const sidebarMenu = document.getElementById('sidebarMenu');
+        if (sidebarMenu) {
+            sidebarMenu.classList.add('d-none');
+        }
+        
+        return false;
+    }
+}
+
+// Mettre à jour l'interface pour un utilisateur connecté
+// Mettre à jour l'interface pour un utilisateur connecté
+function updateUIForLoggedInUser(user) {
+    console.log('Mise à jour interface pour utilisateur connecté:', user);
+    
+    // Masquer boutons invités
+    const guestButtons = document.getElementById('guestButtons');
+    const userButtons = document.getElementById('userButtons');
+    const userMenu = document.getElementById('userMenu');
+    
+    if (guestButtons) guestButtons.classList.add('d-none');
+    if (userButtons) userButtons.classList.remove('d-none');
+    if (userMenu) userMenu.classList.remove('d-none');
+    
+    // Mettre à jour les infos utilisateur dans la navbar
+    if (user && document.getElementById('userName')) {
+        if (user.nom_complet) {
+            document.getElementById('userName').textContent = user.nom_complet;
+        } else if (user.nom && user.prenom) {
+            document.getElementById('userName').textContent = `${user.prenom} ${user.nom}`;
+        } else if (user.email) {
+            document.getElementById('userName').textContent = user.email;
+        }
+    }
+    
+    // Afficher le sidebar menu
+    const sidebarMenu = document.getElementById('sidebarMenu');
+    if (sidebarMenu) {
+        sidebarMenu.classList.remove('d-none');
+        
+        // Mettre à jour les infos dans le sidebar
+        const sidebarUserName = document.getElementById('sidebarUserName');
+        const sidebarUserEmail = document.getElementById('sidebarUserEmail');
+        
+        if (sidebarUserName && user.nom_complet) {
+            sidebarUserName.textContent = user.nom_complet;
+        }
+        
+        if (sidebarUserEmail && user.email) {
+            sidebarUserEmail.textContent = user.email;
+        }
+        
+        // Mettre à jour l'avatar si disponible
+        if (user.avatar) {
+            const sidebarUserAvatar = document.getElementById('sidebarUserAvatar');
+            if (sidebarUserAvatar) {
+                sidebarUserAvatar.innerHTML = `<img src="${user.avatar}" alt="Avatar" style="width: 100%; height: 100%; border-radius: 50%;">`;
+            }
+        }
+        
+        // Initialiser le sidebar toggle
+        initSidebarToggle();
+    }
+    
+    // Optionnel : Afficher une notification de bienvenue
+    showWelcomeNotification(user);
+}
+
+// Gérer l'ouverture/fermeture du sidebar
+function initSidebarToggle() {
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebarMenu = document.getElementById('sidebarMenu');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    
+    if (sidebarToggle && sidebarMenu) {
+        sidebarToggle.addEventListener('click', function() {
+            sidebarMenu.classList.toggle('active');
+            sidebarOverlay.classList.toggle('active');
+            document.body.classList.toggle('sidebar-open');
+            
+            // Changer l'icône
+            const icon = this.querySelector('i');
+            if (sidebarMenu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    }
+    
+    // Fermer le sidebar en cliquant sur l'overlay
+    if (sidebarOverlay) {
+        sidebarOverlay.addEventListener('click', function() {
+            sidebarMenu.classList.remove('active');
+            this.classList.remove('active');
+            document.body.classList.remove('sidebar-open');
+            
+            // Réinitialiser l'icône
+            const icon = sidebarToggle.querySelector('i');
+            if (icon) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    }
+    
+    // Fermer le sidebar en cliquant sur un lien (mobile)
+    document.querySelectorAll('#sidebarMenu .nav-link').forEach(link => {
+        link.addEventListener('click', function() {
+            if (window.innerWidth <= 991) {
+                sidebarMenu.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+                document.body.classList.remove('sidebar-open');
+                
+                const icon = sidebarToggle.querySelector('i');
+                if (icon) {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            }
+        });
+    });
+}
+
+// Vérifier la taille de l'écran au redimensionnement
+window.addEventListener('resize', function() {
+    const sidebarMenu = document.getElementById('sidebarMenu');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    
+    if (window.innerWidth > 991) {
+        // Sur desktop, sidebar toujours visible
+        if (sidebarMenu) {
+            sidebarMenu.classList.remove('active');
+            sidebarMenu.style.transform = 'translateX(0)';
+        }
+        if (sidebarOverlay) {
+            sidebarOverlay.classList.remove('active');
+        }
+        if (sidebarToggle) {
+            const icon = sidebarToggle.querySelector('i');
+            if (icon) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+        document.body.classList.remove('sidebar-open');
+    } else {
+        // Sur mobile, sidebar cachée
+        if (sidebarMenu) {
+            sidebarMenu.style.transform = 'translateX(-100%)';
+        }
+    }
+});
+// Afficher une notification de bienvenue
+function showWelcomeNotification(user) {
+    const userName = user.nom_complet || user.email;
+    showAlert('registerAlert', `Bienvenue ${userName} ! Vous êtes maintenant connecté.`, 'success');
+    
+    // Masquer l'alerte après 5 secondes
+    setTimeout(() => {
+        const alert = document.getElementById('registerAlert');
+        if (alert) alert.innerHTML = '';
+    }, 5000);
+}
+
+// Déconnexion
+// Déconnexion
+async function logout() {
+    const token = localStorage.getItem('auth_token');
+    
+    try {
+        // Appeler l'API de déconnexion
+        await fetch('/auth/logout', {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+            }
+        });
+    } catch (error) {
+        console.error('Erreur déconnexion:', error);
+    }
+    
+    // Nettoyer le localStorage
+    localStorage.removeItem('auth_token');
+    localStorage.removeItem('user');
+    
+    // Cacher le sidebar menu
+    const sidebarMenu = document.getElementById('sidebarMenu');
+    if (sidebarMenu) {
+        sidebarMenu.classList.add('d-none');
+    }
+    
+    // Cacher le bouton toggle
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    if (sidebarToggle) {
+        sidebarToggle.classList.add('d-none');
+    }
+    
+    // Cacher l'overlay
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    if (sidebarOverlay) {
+        sidebarOverlay.classList.remove('active');
+    }
+    
+    // Réinitialiser le body
+    document.body.classList.remove('sidebar-open');
+    
+    // Recharger la page
+    window.location.reload();
+}
+
+        // ========== GESTION DE LA CONNEXION ==========
+
+       async function handleLogin(e) {
+    e.preventDefault();
+    const form = e.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    
+    if (!form.checkValidity()) {
+        showAlert('loginAlert', 'Veuillez remplir tous les champs.', 'error');
+        return;
+    }
+    
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData);
+    
+    // Afficher l'état de chargement
+    submitBtn.classList.add('btn-loading');
+    
+    try {
+        const response = await fetch('/auth/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            showAlert('loginAlert', 'Connexion réussie !', 'success');
+            
+            // Stocker le token et les infos utilisateur
+            if (result.token) {
+                localStorage.setItem('auth_token', result.token);
+            }
+            if (result.user) {
+                localStorage.setItem('user', JSON.stringify(result.user));
+            }
+            
+            // Mettre à jour l'interface
+            updateUIForLoggedInUser(result.user);
+            
+            // Fermer le modal après 1.5 secondes
+            setTimeout(() => {
+                const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                if (loginModal) loginModal.hide();
+                
+                // Rediriger vers le dashboard si spécifié
+                if (result.redirect) {
+                    window.location.href = result.redirect;
+                }
+            }, 1500);
         } else {
             showAlert('loginAlert', result.message || 'Email ou mot de passe incorrect.', 'error');
             submitBtn.classList.remove('btn-loading');
@@ -2859,17 +3776,64 @@ async function handleLogin(e) {
     }
 }
 
-<!-- Bootstrap JS CDN -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+// ========== INITIALISATION ==========
 
-<script>
-// ========== CONFIGURATION ==========
-const API_URL = '/api'; // Remplacez par votre URL d'API
-let currentStep = 1;
-let verificationTimer = null;
-let resendCooldown = 60;
-
-// ========== FONCTIONS UTILITAIRES ==========
+document.addEventListener('DOMContentLoaded', function() {
+    console.log("DOM chargé - initialisation");
+    
+    // 1. Vérifier l'état d'authentification au chargement
+    checkAuthStatus();
+    
+    // 2. Smooth scroll
+    initSmoothScroll();
+    
+    // 3. Gestion des tabs d'authentification
+    const authTabs = document.querySelectorAll('#authTabs button');
+    authTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            clearAlerts();
+            const registerForm = document.getElementById('registerForm');
+            if (registerForm) {
+                registerForm.reset();
+                document.querySelectorAll('.form-step').forEach(step => step.classList.remove('active'));
+                const step1 = document.getElementById('step1');
+                if (step1) step1.classList.add('active');
+                currentStep = 1;
+            }
+        });
+    });
+    
+    // 4. Formulaire de connexion
+    const loginForm = document.getElementById('loginForm');
+    if (loginForm) {
+        loginForm.addEventListener('submit', handleLogin);
+    }
+    
+    // 5. Formulaire d'inscription
+    const registerForm = document.getElementById('registerForm');
+    if (registerForm) {
+        registerForm.addEventListener('submit', handleRegister);
+    }
+    
+    // 6. Configuration du carrousel
+    const heroCarousel = document.getElementById('heroCarousel');
+    if (heroCarousel) {
+        const carousel = new bootstrap.Carousel(heroCarousel, {
+            interval: 5000,
+            pause: 'hover',
+            wrap: true,
+            touch: true
+        });
+    }
+    
+    // 7. Réinitialiser les modals quand ils s'ouvrent
+    const loginModal = document.getElementById('loginModal');
+    if (loginModal) {
+        loginModal.addEventListener('show.bs.modal', function() {
+            clearAlerts();
+        });
+    }
+});
 
 // Smooth scroll pour les ancres
 function initSmoothScroll() {
@@ -2887,382 +3851,49 @@ function initSmoothScroll() {
     });
 }
 
-// Afficher/masquer le mot de passe
-function togglePassword(inputId) {
-    const input = document.getElementById(inputId);
-    if (!input) return;
-    
-    const icon = input.parentElement.querySelector('i');
-    
-    if (input.type === 'password') {
-        input.type = 'text';
-        icon.classList.remove('fa-eye');
-        icon.classList.add('fa-eye-slash');
-    } else {
-        input.type = 'password';
-        icon.classList.remove('fa-eye-slash');
-        icon.classList.add('fa-eye');
-    }
-}
+        // ========== FONCTIONS POUR LES SERVICES ==========
 
-// Afficher une alerte
-function showAlert(containerId, message, type = 'error') {
-    const container = document.getElementById(containerId);
-    if (!container) return;
-    
-    const alertClass = type === 'error' ? 'alert-error' : 
-                      type === 'success' ? 'alert-success' : 'alert-info';
-    
-    container.innerHTML = `
-        <div class="alert-auth ${alertClass}">
-            <i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'check-circle'} me-2"></i>
-            ${message}
-        </div>
-    `;
-    
-    // Auto-dismiss pour les succès
-    if (type === 'success') {
-        setTimeout(() => {
-            container.innerHTML = '';
-        }, 5000);
-    }
-}
-
-// Effacer toutes les alertes
-function clearAlerts() {
-    document.querySelectorAll('[id$="Alert"]').forEach(alert => {
-        if (alert) alert.innerHTML = '';
-    });
-}
-
-// ========== GESTION DES ÉTAPES D'INSCRIPTION ==========
-
-function nextStep(step) {
-    console.log("nextStep appelée avec step:", step);
-    
-    if (step === 2) {
-        // Valider l'étape 1 avant de continuer
-        const email = document.querySelector('#registerForm input[name="email"]');
-        const password = document.querySelector('#registerForm input[name="password"]');
-        const confirmPassword = document.querySelector('#registerForm input[name="password_confirmation"]');
-        const acceptTerms = document.getElementById('acceptTerms');
-        
-        if (!email || !password || !confirmPassword) {
-            showAlert('registerAlert', 'Veuillez remplir tous les champs obligatoires.', 'error');
-            return;
-        }
-        
-        if (!email.value) {
-            showAlert('registerAlert', 'Veuillez entrer votre adresse email.', 'error');
-            return;
-        }
-        
-        if (!password.value) {
-            showAlert('registerAlert', 'Veuillez entrer votre mot de passe.', 'error');
-            return;
-        }
-        
-        if (password.value !== confirmPassword.value) {
-            showAlert('registerAlert', 'Les mots de passe ne correspondent pas.', 'error');
-            return;
-        }
-        
-        if (!acceptTerms || !acceptTerms.checked) {
-            showAlert('registerAlert', 'Veuillez accepter les conditions d\'utilisation.', 'error');
-            return;
-        }
-    }
-    
-    // Cacher toutes les étapes
-    document.querySelectorAll('.form-step').forEach(stepElement => {
-        stepElement.classList.remove('active');
-    });
-    
-    // Afficher l'étape demandée
-    const stepElement = document.getElementById(`step${step}`);
-    if (stepElement) {
-        stepElement.classList.add('active');
-        currentStep = step;
-    } else {
-        console.error(`Élément step${step} non trouvé`);
-    }
-}
-
-function prevStep(step) {
-    document.querySelectorAll('.form-step').forEach(stepElement => {
-        stepElement.classList.remove('active');
-    });
-    
-    const stepElement = document.getElementById(`step${step}`);
-    if (stepElement) {
-        stepElement.classList.add('active');
-        currentStep = step;
-    }
-}
-
-// ========== VÉRIFICATION MOT DE PASSE ==========
-
-function checkPasswordStrength(password) {
-    const strengthBar = document.getElementById('passwordStrengthBar');
-    if (!strengthBar) return;
-    
-    let strength = 0;
-    
-    if (password.length >= 8) strength++;
-    if (/[a-z]/.test(password)) strength++;
-    if (/[A-Z]/.test(password)) strength++;
-    if (/[0-9]/.test(password)) strength++;
-    if (/[^A-Za-z0-9]/.test(password)) strength++;
-    
-    const percentage = (strength / 5) * 100;
-    strengthBar.style.width = `${percentage}%`;
-    
-    if (strength <= 2) {
-        strengthBar.style.backgroundColor = '#dc3545';
-    } else if (strength <= 4) {
-        strengthBar.style.backgroundColor = '#ffc107';
-    } else {
-        strengthBar.style.backgroundColor = '#28a745';
-    }
-}
-
-// ========== GESTION DE LA CONNEXION ==========
-
-async function handleLogin(e) {
-    e.preventDefault();
-    const form = e.target;
-    const submitBtn = form.querySelector('button[type="submit"]');
-    
-    if (!form.checkValidity()) {
-        showAlert('loginAlert', 'Veuillez remplir tous les champs.', 'error');
-        return;
-    }
-    
-    const formData = new FormData(form);
-    const data = Object.fromEntries(formData);
-    
-    // Afficher l'état de chargement
-    submitBtn.classList.add('btn-loading');
-    
-    try {
-        const response = await fetch('/login', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-                'Accept': 'application/json'
-            },
-            body: JSON.stringify(data)
-        });
-        
-        const result = await response.json();
-        
-        if (result.success) {
-            showAlert('loginAlert', 'Connexion réussie ! Redirection en cours...', 'success');
+        function soumettreFormulaire(type) {
+            const formulaire = document.getElementById(`form${type.charAt(0).toUpperCase() + type.slice(1)}`);
+            const spinner = document.getElementById(`spinner-${type}`);
+            const submitBtn = event.target;
             
-            // Stocker le token
-            if (result.token) {
-                localStorage.setItem('auth_token', result.token);
-            }
-            if (result.user) {
-                localStorage.setItem('user', JSON.stringify(result.user));
+            if (!formulaire) {
+                alert('Formulaire non trouvé');
+                return;
             }
             
-            // Rediriger après 2 secondes
-            setTimeout(() => {
-                window.location.href = result.redirect || '/mon-compte';
-            }, 2000);
-        } else {
-            showAlert('loginAlert', result.message || 'Email ou mot de passe incorrect.', 'error');
-            submitBtn.classList.remove('btn-loading');
-        }
-    } catch (error) {
-        console.error('Login error:', error);
-        showAlert('loginAlert', 'Erreur de connexion. Veuillez réessayer.', 'error');
-        submitBtn.classList.remove('btn-loading');
-    }
-}
-
-// ========== GESTION DE L'INSCRIPTION ==========
-
-async function handleRegister(e) {
-    e.preventDefault();
-    const form = e.target;
-    const submitBtn = form.querySelector('button[type="submit"]');
-    
-    // Valider le mot de passe
-    const password = document.querySelector('#registerForm input[name="password"]').value;
-    const confirmPassword = document.querySelector('#registerForm input[name="password_confirmation"]').value;
-    
-    if (password !== confirmPassword) {
-        showAlert('registerAlert', 'Les mots de passe ne correspondent pas.', 'error');
-        return;
-    }
-    
-    submitBtn.classList.add('btn-loading');
-    
-    try {
-        const formData = new FormData(form);
-        const data = Object.fromEntries(formData);
-        
-        // Convertir les intérêts multiples en tableau
-        if (data.interet) {
-            data.interet = Array.isArray(data.interet) ? data.interet : [data.interet];
-        }
-        
-        const response = await fetch('/register', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-                'Accept': 'application/json'
-            },
-            body: JSON.stringify(data)
-        });
-        
-        const result = await response.json();
-        
-        if (result.success) {
-            showAlert('registerAlert', 'Inscription réussie ! Vérification email en cours...', 'success');
-            
-            // Fermer le modal d'inscription
-            const registerModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
-            if (registerModal) registerModal.hide();
-            
-            // Afficher le modal de vérification email
-            const userEmailSpan = document.getElementById('userEmail');
-            const verificationEmailInput = document.getElementById('verificationEmail2');
-            
-            if (userEmailSpan) userEmailSpan.textContent = data.email;
-            if (verificationEmailInput) verificationEmailInput.value = data.email;
-            
-            const verificationModal = new bootstrap.Modal(document.getElementById('emailVerificationModal'));
-            verificationModal.show();
-            
-        } else {
-            showAlert('registerAlert', result.message || 'Erreur lors de l\'inscription.', 'error');
-            submitBtn.classList.remove('btn-loading');
-        }
-    } catch (error) {
-        console.error('Register error:', error);
-        showAlert('registerAlert', 'Erreur lors de l\'inscription. Veuillez réessayer.', 'error');
-        submitBtn.classList.remove('btn-loading');
-    }
-}
-
-// ========== INITIALISATION ==========
-
-document.addEventListener('DOMContentLoaded', function() {
-    console.log("DOM chargé - initialisation");
-    
-    // 1. Smooth scroll
-    initSmoothScroll();
-    
-    // 2. Gestion des tabs d'authentification
-    const authTabs = document.querySelectorAll('#authTabs button');
-    authTabs.forEach(tab => {
-        tab.addEventListener('click', function() {
-            clearAlerts();
-            const registerForm = document.getElementById('registerForm');
-            if (registerForm) {
-                registerForm.reset();
-                document.querySelectorAll('.form-step').forEach(step => step.classList.remove('active'));
-                const step1 = document.getElementById('step1');
-                if (step1) step1.classList.add('active');
-                currentStep = 1;
+            if (formulaire.checkValidity()) {
+                // Afficher le spinner et désactiver le bouton
+                if (spinner) spinner.style.display = 'inline-block';
+                submitBtn.disabled = true;
+                
+                // Récupérer les données du formulaire
+                const formData = new FormData(formulaire);
+                
+                // Simuler l'envoi (à remplacer par un appel API réel)
+                setTimeout(() => {
+                    // Cacher le spinner et réactiver le bouton
+                    if (spinner) spinner.style.display = 'none';
+                    submitBtn.disabled = false;
+                    
+                    alert('Votre demande a été envoyée avec succès !');
+                    
+                    // Fermer le modal
+                    const modalElement = document.getElementById(`modal${type.charAt(0).toUpperCase() + type.slice(1)}`);
+                    if (modalElement) {
+                        const modal = bootstrap.Modal.getInstance(modalElement);
+                        if (modal) modal.hide();
+                    }
+                    
+                    // Réinitialiser le formulaire
+                    formulaire.reset();
+                }, 1500);
+            } else {
+                alert('Veuillez remplir tous les champs obligatoires (*)');
             }
-        });
-    });
-    
-    // 3. Formulaire de connexion
-    const loginForm = document.getElementById('loginForm');
-    if (loginForm) {
-        loginForm.addEventListener('submit', handleLogin);
-    }
-    
-    // 4. Formulaire d'inscription
-    const registerForm = document.getElementById('registerForm');
-    if (registerForm) {
-        registerForm.addEventListener('submit', handleRegister);
-        
-        // Vérification force mot de passe
-        const regPassword = document.getElementById('regPassword');
-        if (regPassword) {
-            regPassword.addEventListener('input', function() {
-                checkPasswordStrength(this.value);
-            });
         }
-    }
-    
-    // 5. Configuration du carrousel
-    const heroCarousel = document.getElementById('heroCarousel');
-    if (heroCarousel) {
-        const carousel = new bootstrap.Carousel(heroCarousel, {
-            interval: 5000,
-            pause: 'hover',
-            wrap: true,
-            touch: true
-        });
-    }
-    
-    // 6. Réinitialiser les modals quand ils s'ouvrent
-    const loginModal = document.getElementById('loginModal');
-    if (loginModal) {
-        loginModal.addEventListener('show.bs.modal', function() {
-            clearAlerts();
-        });
-    }
-    
-    const forgotPasswordModal = document.getElementById('forgotPasswordModal');
-    if (forgotPasswordModal) {
-        forgotPasswordModal.addEventListener('show.bs.modal', function() {
-            clearAlerts();
-        });
-    }
-});
+    </script>
 
-// ========== FONCTIONS POUR LES SERVICES ==========
-
-function soumettreFormulaire(type) {
-    const formulaire = document.getElementById(`form${type.charAt(0).toUpperCase() + type.slice(1)}`);
-    const spinner = document.getElementById(`spinner-${type}`);
-    const submitBtn = event.target;
-    
-    if (!formulaire) {
-        alert('Formulaire non trouvé');
-        return;
-    }
-    
-    if (formulaire.checkValidity()) {
-        // Afficher le spinner et désactiver le bouton
-        if (spinner) spinner.style.display = 'inline-block';
-        submitBtn.disabled = true;
-        
-        // Récupérer les données du formulaire
-        const formData = new FormData(formulaire);
-        
-        // Simuler l'envoi (à remplacer par un appel API réel)
-        setTimeout(() => {
-            // Cacher le spinner et réactiver le bouton
-            if (spinner) spinner.style.display = 'none';
-            submitBtn.disabled = false;
-            
-            alert('Votre demande a été envoyée avec succès !');
-            
-            // Fermer le modal
-            const modalElement = document.getElementById(`modal${type.charAt(0).toUpperCase() + type.slice(1)}`);
-            if (modalElement) {
-                const modal = bootstrap.Modal.getInstance(modalElement);
-                if (modal) modal.hide();
-            }
-            
-            // Réinitialiser le formulaire
-            formulaire.reset();
-        }, 1500);
-    } else {
-        alert('Veuillez remplir tous les champs obligatoires (*)');
-    }
-}
-</script>
-</body>
 </html>
+</body>

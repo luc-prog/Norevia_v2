@@ -4,10 +4,10 @@ use App\Http\Controllers\InscriptionController;
 use App\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ServiceRequestController;
-use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\UserController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\UserController;
 
+// Page d'accueil
 Route::get('/', function () {
     return view('welcome');
 });
@@ -20,24 +20,11 @@ Route::get('/home', function () {
 Route::get('/inscription', [InscriptionController::class, 'show'])->name('inscription.show');
 Route::post('/inscription/process', [InscriptionController::class, 'process'])->name('inscription.process');
 
-
-// Routes d'enregistrement des utilisateurs
-
-Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
-Route::post('/register', [RegisterController::class, 'register'])->name('register.submit');
-Route::post('/check-email', [RegisterController::class, 'checkEmail'])->name('check.email');
-
 // Routes pour les demandes de service
 Route::post('/service-request', [ServiceRequestController::class, 'store'])->name('service-request.store');
 
-// Routes protégées pour les utilisateurs connectés
-Route::middleware(['auth'])->group(function () {
-    Route::get('/mon-compte', [UserController::class, 'dashboard'])->name('user.dashboard');
-    Route::get('/mon-profil', [UserController::class, 'profile'])->name('user.profile');
-    Route::post('/mon-profil', [UserController::class, 'updateProfile'])->name('user.profile.update');
-});
-
-// Routes d'authentification
+// ========== ROUTES D'AUTHENTIFICATION ==========
+// UNIQUEMENT CE BLOC - PAS DE DOUBLONS
 Route::prefix('auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
     Route::post('/login', [AuthController::class, 'login']);
@@ -50,19 +37,22 @@ Route::prefix('auth')->group(function () {
     Route::post('/password/reset', [AuthController::class, 'resetPassword']);
 });
 
-// Routes protégées
+// ========== ROUTES PROTÉGÉES ==========
 Route::middleware(['auth:sanctum'])->group(function () {
-    Route::get('/user', function (Request $request) {
+    // API
+    Route::get('/user', function (\Illuminate\Http\Request $request) {
         return response()->json($request->user());
     });
     
-    Route::get('/mon-compte', function () {
-        return view('mon-compte');
-    });
+    // Pages web
+    Route::get('/mon-compte', [UserController::class, 'dashboard'])->name('user.dashboard');
+    Route::get('/mon-profil', [UserController::class, 'profile'])->name('user.profile');
+    Route::post('/mon-profil', [UserController::class, 'updateProfile'])->name('user.profile.update');
 });
 
-// Route pour la confirmation
+// ========== ROUTES PUBLIQUES ==========
 Route::get('/confirmation', function () {
     return view('confirmation');
 })->name('confirmation');
 
+// PAS DE ROUTES EN DOUBLE
