@@ -1012,20 +1012,11 @@ body.sidebar-open .main-content {
             </a>
         </div>
         
-        <div class="nav-item">
-            <a href="/mes-cours" class="nav-link">
-                <i class="fas fa-book"></i>
-                <span>Mes cours</span>
-                <span class="sidebar-badge" id="sidebarCourseCount">3</span>
-            </a>
-        </div>
         
-        <div class="nav-item">
-            <a href="/mes-formations" class="nav-link">
-                <i class="fas fa-graduation-cap"></i>
-                <span>Mes formations</span>
-                <span class="sidebar-badge" id="sidebarFormationCount">2</span>
-            </a>
+      <div class="nav-item">
+<a class="dropdown-item" href="/mes-formations">
+                                    <i class="fas fa-graduation-cap me-2"></i>Mes formations
+                                </a>
         </div>
         
         <div class="nav-item">
@@ -1035,25 +1026,11 @@ body.sidebar-open .main-content {
             </a>
         </div>
         
-        <div class="nav-item">
-            <a href="/mes-commandes" class="nav-link">
-                <i class="fas fa-shopping-cart"></i>
-                <span>Mes commandes</span>
-                <span class="sidebar-badge" id="sidebarOrderCount">1</span>
-            </a>
-        </div>
         
         <div class="nav-item">
             <a href="/mes-projets" class="nav-link">
                 <i class="fas fa-project-diagram"></i>
                 <span>Mes projets</span>
-            </a>
-        </div>
-        
-        <div class="nav-item">
-            <a href="/activites" class="nav-link">
-                <i class="fas fa-history"></i>
-                <span>Activités récentes</span>
             </a>
         </div>
         
@@ -1064,12 +1041,6 @@ body.sidebar-open .main-content {
             </a>
         </div>
         
-        <div class="nav-item">
-            <a href="/support" class="nav-link">
-                <i class="fas fa-headset"></i>
-                <span>Support</span>
-            </a>
-        </div>
     </nav>
     
     <div class="sidebar-footer">
@@ -2966,6 +2937,86 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialiser les inputs de code de vérification
     initVerificationCodeInputs();
 });
+
+// Fonction pour naviguer vers Mes formations
+async function navigateToFormations() {
+    console.log('Navigation vers Mes formations depuis le sidebar');
+    
+    // Vérifier si l'utilisateur est connecté
+    const token = localStorage.getItem('auth_token');
+    const user = localStorage.getItem('user');
+    
+    if (token && user) {
+        try {
+            // Vérifier la validité du token
+            const response = await fetch('/user', {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Accept': 'application/json'
+                }
+            });
+            
+            if (response.ok) {
+                // Utilisateur authentifié - rediriger vers la page
+                console.log('Utilisateur authentifié, redirection vers /mes-formations');
+                window.location.href = '/mes-formations';
+            } else {
+                // Token invalide ou expiré
+                console.log('Token invalide, déconnexion nécessaire');
+                await logout();
+                openLoginModalWithMessage('Votre session a expiré. Veuillez vous reconnecter.', '/mes-formations');
+            }
+        } catch (error) {
+            console.error('Erreur de vérification:', error);
+            openLoginModalWithMessage('Erreur de connexion. Veuillez vous reconnecter.', '/mes-formations');
+        }
+    } else {
+        // Utilisateur non connecté
+        console.log('Utilisateur non connecté, ouverture du modal');
+        openLoginModalWithMessage('Veuillez vous connecter pour accéder à vos formations.', '/mes-formations');
+    }
+}
+
+// Fonction utilitaire pour ouvrir le modal de connexion avec un message
+function openLoginModalWithMessage(message, redirectUrl = null) {
+    // Stocker l'URL de redirection après connexion
+    if (redirectUrl) {
+        localStorage.setItem('redirect_after_login', redirectUrl);
+    }
+    
+    // Fermer le sidebar d'abord
+    const sidebarMenu = document.getElementById('sidebarMenu');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    
+    if (sidebarMenu && sidebarMenu.classList.contains('active')) {
+        sidebarMenu.classList.remove('active');
+        if (sidebarOverlay) sidebarOverlay.classList.remove('active');
+        document.body.classList.remove('sidebar-open');
+        
+        if (sidebarToggle) {
+            const icon = sidebarToggle.querySelector('i');
+            if (icon) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+    }
+    
+    // Ouvrir le modal de connexion
+    const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+    loginModal.show();
+    
+    // Basculer vers l'onglet connexion
+    setTimeout(() => {
+        const loginTab = document.getElementById('login-tab');
+        if (loginTab) loginTab.click();
+        
+        // Afficher le message
+        showAlert('loginAlert', message, 'info');
+    }, 500);
+}
 
 // Fonction pour basculer vers l'onglet login
 function switchToLogin() {

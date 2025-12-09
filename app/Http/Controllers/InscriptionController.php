@@ -1,9 +1,11 @@
 <?php
+// app/Http\Controllers/InscriptionController.php
 
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Inscription;
+use Illuminate\Support\Facades\Auth;
 
 class InscriptionController extends Controller
 {
@@ -42,10 +44,10 @@ class InscriptionController extends Controller
             ],
             '5' => [
                 'titre' => 'Maîtrise de l\'intelligence artificielle',
-                'prix' => '249€',
+                'prix' => '50$',
                 'duree' => '3 semaines',
                 'description' => 'Maîtrisez les bases essentielles de l\'IA et découvrez ses applications',
-                'montant' => 249
+                'montant' => 50
             ],
             '6' => [
                 'titre' => 'Anglais Pratique Professionnel', 
@@ -63,6 +65,7 @@ class InscriptionController extends Controller
 
     public function process(Request $request)
     {
+        // CORRECTION ICI : user_id ne doit pas être dans la validation
         // Validation des données
         $validated = $request->validate([
             'prenom' => 'required|string|max:255',
@@ -74,7 +77,8 @@ class InscriptionController extends Controller
             'pays' => 'required|string',
             'formation_id' => 'required',
             'montant' => 'required|numeric',
-            'payment_method' => 'nullable|string'
+            'payment_method' => 'required|string|in:mobile_money,carte_bancaire,virement,especes',
+            'terms_accepted' => 'required|accepted'
         ]);
 
         // Récupérer les infos de la formation
@@ -90,7 +94,7 @@ class InscriptionController extends Controller
         $formationTitre = $formations[$validated['formation_id']]['titre'] ?? 'Formation inconnue';
 
         // Enregistrement dans la base de données
-        Inscription::create([
+        $inscription = Inscription::create([
             'prenom' => $validated['prenom'],
             'nom' => $validated['nom'],
             'email' => $validated['email'],
@@ -101,15 +105,18 @@ class InscriptionController extends Controller
             'formation_id' => $validated['formation_id'],
             'formation_titre' => $formationTitre,
             'montant' => $validated['montant'],
-            'payment_method' => $validated['payment_method'] ?? 'non_specifie',
-            'statut' => 'en_attente'
+            'payment_method' => $validated['payment_method'],
+            'statut' => 'en_attente',
+            'user_id' => Auth::check() ? Auth::id() : null,
+            'date_inscription' => now() // Ajoutez ce champ
         ]);
 
         // Redirection vers la page de confirmation
         return redirect()->route('confirmation')->with([
             'success' => 'Votre inscription a été enregistrée avec succès !',
             'prenom' => $validated['prenom'],
-            'formation' => $formationTitre
+            'formation' => $formationTitre,
+            'inscription_id' => $inscription->id
         ]);
     }
 }

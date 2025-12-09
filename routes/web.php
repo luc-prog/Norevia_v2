@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\InscriptionController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\MesFormationsController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ServiceRequestController;
 use App\Http\Controllers\Auth\AuthController;
@@ -10,13 +11,13 @@ use App\Http\Controllers\UserController;
 // Page d'accueil
 Route::get('/', function () {
     return view('welcome');
-});
+})->name('home'); // Ajoutez un nom à cette route
 
 Route::get('/home', function () {
     return view('home');
 });
 
-// Routes d'inscription simplifiées
+// Routes d'inscription (publiques)
 Route::get('/inscription', [InscriptionController::class, 'show'])->name('inscription.show');
 Route::post('/inscription/process', [InscriptionController::class, 'process'])->name('inscription.process');
 
@@ -24,7 +25,6 @@ Route::post('/inscription/process', [InscriptionController::class, 'process'])->
 Route::post('/service-request', [ServiceRequestController::class, 'store'])->name('service-request.store');
 
 // ========== ROUTES D'AUTHENTIFICATION ==========
-// UNIQUEMENT CE BLOC - PAS DE DOUBLONS
 Route::prefix('auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
     Route::post('/login', [AuthController::class, 'login']);
@@ -37,22 +37,34 @@ Route::prefix('auth')->group(function () {
     Route::post('/password/reset', [AuthController::class, 'resetPassword']);
 });
 
+// AJOUTEZ CETTE ROUTE ESSENTIELLE POUR LA PAGE DE CONNEXION
+Route::get('/login', function () {
+    return redirect('/')->with('info', 'Veuillez vous connecter');
+})->name('login'); // Ceci définit la route nommée 'login'
+
 // ========== ROUTES PROTÉGÉES ==========
-Route::middleware(['auth:sanctum'])->group(function () {
+// OPTION 1: Utilisez 'auth' au lieu de 'auth:sanctum' pour l'authentification web
+Route::middleware(['auth'])->group(function () {
     // API
     Route::get('/user', function (\Illuminate\Http\Request $request) {
-        return response()->json($request->user());
+        return $request->user(); // Retourne l'utilisateur, pas besoin de JSON pour les vues web
     });
     
     // Pages web
     Route::get('/mon-compte', [UserController::class, 'dashboard'])->name('user.dashboard');
     Route::get('/mon-profil', [UserController::class, 'profile'])->name('user.profile');
     Route::post('/mon-profil', [UserController::class, 'updateProfile'])->name('user.profile.update');
+    
+    // Mes formations
+       // Mes formations
+    Route::get('/mes-formations', [MesFormationsController::class, 'index'])->name('mes-formations');
+    Route::get('/mes-formations/{id}', [MesFormationsController::class, 'show'])->name('formation-details');
+    Route::post('/mes-formations/{id}/confirmer', [MesFormationsController::class, 'updateStatut'])->name('confirmer-inscription');
 });
 
 // ========== ROUTES PUBLIQUES ==========
 Route::get('/confirmation', function () {
-    return view('confirmation');
+    // Récupérer les données de session
+    $data = session()->all();
+    return view('confirmation', $data);
 })->name('confirmation');
-
-// PAS DE ROUTES EN DOUBLE

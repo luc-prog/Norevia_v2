@@ -1,4 +1,5 @@
 <?php
+// app/Models/Inscription.php
 
 namespace App\Models;
 
@@ -21,6 +22,41 @@ class Inscription extends Model
         'formation_titre',
         'montant',
         'payment_method',
-        'statut'
+        'statut',
+        'user_id',  // Ajoutez cette ligne
+        'date_inscription',
+        'date_debut',
+        'date_fin',
+        'progression'
     ];
+
+    protected $casts = [
+        'date_inscription' => 'datetime',
+        'date_debut' => 'date',
+        'date_fin' => 'date',
+        'montant' => 'decimal:2',
+        'progression' => 'integer'
+    ];
+
+    // Relation avec l'utilisateur
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    // Scope pour les inscriptions confirmées
+    public function scopeConfirmees($query)
+    {
+        return $query->where('statut', 'confirmee');
+    }
+
+    // Scope pour les inscriptions de l'utilisateur connecté
+    public function scopePourUtilisateur($query, $userId = null)
+    {
+        if (!$userId && auth()->check()) {
+            $userId = auth()->id();
+        }
+        
+        return $query->where('user_id', $userId);
+    }
 }

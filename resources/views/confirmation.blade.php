@@ -44,7 +44,7 @@
                         </div>
 
                         <div class="d-grid gap-2 d-md-flex justify-content-center mt-4">
-                            <a href="/" class="btn btn-primary btn-lg">
+                            <a href="/home" class="btn btn-primary btn-lg">
                                 <i class="fas fa-home me-2"></i>Retour à l'accueil
                             </a>
                             <a href="#contact" class="btn btn-outline-primary btn-lg">
